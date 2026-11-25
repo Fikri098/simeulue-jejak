@@ -30,7 +30,6 @@ Tidak ada deploy produksi, migrasi produksi, rotasi kunci, unggah toko, atau per
 | F-08 | NFR-02 menargetkan cold start `< 3 s`; NFR-01/TC-12 menghendaki render peta offline penuh. Keduanya belum memiliki bukti pengukuran formal. | `10-rtm.md` TC-12/TC-17; `docs/07-testing-plan.md` §7.7. | RTM dibiarkan `P`/`S1`; klaim dokumen dibatasi pada bukti yang ada. | Terbuka |
 | F-09 | Lifecycle/process-death dan pemulihan state setelah konfigurasi berubah belum diuji/ditersangkan dalam SRS/PRD. | Tidak ada test case khusus; tidak ada bukti runtime kill/restore. | Dicatat sebagai pekerjaan lanjutan; tidak ditambahkan klaim baru ke SRS/PRD. | Terbuka |
 | F-10 | Kebijakan privasi/konsent dan crash reporting eksternal belum ada; observabilitas saat ini lokal saja. | `lib/core/observability/app_logger.dart` (`dart:developer`, tanpa jaringan); `docs/18` §7. | Tetap di luar MVP; memerlukan keputusan pengguna sebelum diimplementasikan. | Terbuka |
-| F-11 | Pertanyaan "web sensor" belum terklarifikasi: sensor GPS di APK atau dashboard web monitoring terpisah. | Diskusi pengguna; tidak ada artefak dashboard di repo. | Tidak diubah; perlu konfirmasi pengguna. | Terbuka |
 
 ## 20.4 Bukti verifikasi ulang setelah koreksi
 
