@@ -61,11 +61,11 @@ Filter: `is_active=eq.true`.
 |---|---|---|
 | 400 | Query/parameter tidak valid | Catat log, jangan ulangi tanpa perbaikan |
 | 401/403 | Kunci tidak valid/RLS menolak | Tampilkan status sync gagal; aplikasi tetap offline |
-| 429 | Rate limit | Backoff eksponensial + jitter; maksimal 3 percobaan |
-| 5xx | Gangguan server | Retry terbatas, lalu antre untuk percobaan berikutnya |
-| Timeout | Jaringan | Retry terbatas; core flow tetap tersedia |
+| 429 | Rate limit | Backoff eksponensial tanpa jitter; maksimal 4 percobaan otomatis (jeda 30/60/120/240 dtk) |
+| 5xx | Gangguan server | Retry terbatas, lalu status gagal aman; pengguna dapat memakai `syncIfOnline(force: true)` |
+| Timeout | Jaringan | Retry terbatas; core flow tetap memakai data lokal |
 
-Aturan retry: idempotent GET hanya; tidak ada retry tak terbatas; tidak ada retry saat `connectivity_plus` melaporkan offline.
+Aturan retry: idempotent GET hanya; tidak ada retry tak terbatas; tidak ada retry otomatis saat `connectivity_plus` melaporkan offline atau saat timer retry masih tertunda. Tombol “Coba lagi” memakai `force: true`, yang membatalkan timer, mengulang segera, dan mereset penghitung. Implementasi: `lib/core/sync/sync_retry_policy.dart` dan `lib/app/catalog_provider.dart`. Validasi: [`20-prd-srs-validation.md`](20-prd-srs-validation.md).
 
 ## 4.4 Versi & kompatibilitas
 

@@ -24,7 +24,9 @@ Status akan diperbarui setelah Fase 2 (implementasi Android) dan Fase 3 (penguji
 | `S5` | Sudah di-deploy | Dirilis ke target |
 | `D` | Ditunda | Di luar MVP fase 1; masuk roadmap fase 2 |
 
-Bukti terbaru (Fase 3–7, 24 Nov 2026): `flutter --version` → Flutter 3.50.0/Dart 3.14.0; `dart format --output=none --set-exit-if-changed lib test` → 0 file berubah; `flutter analyze` → No issues found!; `flutter test` → **52 passed, 0 failed** (49 sebelumnya + 3 tes migrasi Drift); `flutter build apk --release` → `build/app/outputs/flutter-apk/app-release.apk` **71.725.477 byte**; `apksigner verify -v --print-certs` → v2 scheme true, 1 signer, SHA-256 `364969eb...`, CN=rahmadfikri. Fail-fast signing dan override ObjectBox repo-side diuji. Smoke final lulus di emulator-5556 (`Pixel_10_Pro_XL`, Android release 17) dengan TalkBack ON + `font_scale=2.0`: 4 tab terdeteksi, 0 error logcat aplikasi, screenshot `docs/evidence/fase7_final_*.png`.
+Bukti Fase 3–7 (24 Nov 2026): `flutter --version` → Flutter 3.50.0/Dart 3.14.0; `dart format --output=none --set-exit-if-changed lib test` → 0 file berubah; `flutter analyze` → No issues found!; `flutter test` → **52 passed, 0 failed** (49 sebelumnya + 3 tes migrasi Drift); `flutter build apk --release` → `build/app/outputs/flutter-apk/app-release.apk` **71.725.477 byte**; `apksigner verify -v --print-certs` → v2 scheme true, 1 signer, SHA-256 `364969eb...`, CN=rahmadfikri. Fail-fast signing dan override ObjectBox repo-side diuji. Smoke final lulus di emulator-5556 (`Pixel_10_Pro_XL`, Android release 17) dengan TalkBack ON + `font_scale=2.0`: 4 tab terdeteksi, 0 error logcat aplikasi, screenshot `docs/evidence/fase7_final_*.png`.
+
+Bukti terbaru (25 Nov 2026, P0-A/P1/P0-C): format 0 file berubah; analyze No issues found!; **77 passed, 0 failed**; build define dummy **71.725.565 byte** dengan v2/1 signer; smoke staging `Pixel_7` 4 tab, TalkBack ON + `font_scale=2.0`, tanpa banner demo, 0 `E/flutter`/`FATAL EXCEPTION`; password keystore plaintext dihapus dan CI memakai repository secret. Validasi internal PRD/SRS selesai; lihat [`20-prd-srs-validation.md`](20-prd-srs-validation.md). Angka 52 di bawah adalah catatan historis Fase 7.
 
 ## 15.3 A. Requirement Engineering (1–16)
 
@@ -241,8 +243,8 @@ Semua item pada seksi ini berstatus `D` (ditunda fase 2): tidak ada proyek web u
 | No | Item | Status | Bukti / keterangan |
 |---:|---|---|---|
 | 179 | Software Test Plan | `S2` | `07-testing-plan.md` |
-| 180 | Test Case | `S4` | `10-rtm.md` §10.3 (TC-01–TC-26); TC-21 guard efek, TC-25 migrasi, TC-26 signing |
-| 181 | Unit Testing | `S4` | `flutter test` → 52 passed, 0 failed |
+| 180 | Test Case | `S4` | `10-rtm.md` §10.3 (TC-01–TC-31); TC-21 guard efek, TC-25 migrasi, TC-26 signing, TC-27–29 P1/P0-C, TC-30 guard rilis/bounds, TC-31 validasi dokumen |
+| 181 | Unit Testing | `S4` | `flutter test` → **77 passed, 0 failed** (52 pada Fase 7) |
 | 182 | Integration Testing | `S4` | Auto-sync Supabase → Drift → UI terverifikasi di emulator-5554 (23 Nov 2026) |
 | 183 | API Testing | `S4` | REST/RLS staging: anon GET 200, anon POST 401 `42501` |
 | 184 | System Testing | `S4` | 4 tab dirender tanpa crash; build release + signature lulus |
@@ -250,14 +252,14 @@ Semua item pada seksi ini berstatus `D` (ditunda fase 2): tidak ada proyek web u
 | 186 | UI/UX Testing | `S4` | Golden, Semantics, text scale, `effects_test.dart`; runtime efek pasca-integrasi 24 Nov 2026 lulus (TalkBack ON, font 2.0) |
 | 187 | Responsive Testing | `D` | Fokus potret Android; web ditunda |
 | 188 | Compatibility Testing | `S3` | Emulator `Pixel_10_Pro_XL` Android release 17 tersedia & dipakai smoke final; perangkat fisik belum diuji |
-| 189 | Security Testing | `S4` | `secret_audit_test.dart`; RLS write ditolak; release signature terverifikasi; fail-fast signing diuji |
+| 189 | Security Testing | `S4` | `secret_audit_test.dart`; `release_signing_env_test.dart`; RLS write ditolak; env signing terverifikasi; password keystore plaintext dihapus; fail-fast signing diuji |
 | 190 | Performance Testing | `S3` | Benchmark 50 destinasi lulus; cold start perangkat belum terukur |
 | 191 | Database Testing | `S4` | Drift source of truth, seed Supabase, sync end-to-end; `migration_test.dart` 3 tes lulus |
 | 192 | User Acceptance Testing | `S1` | Rencana di `08-evaluation-plan.md`; menunggu catatan revisi pembimbing |
 | 193 | Bug Tracking | `P` | Template di `07-testing-plan.md` §7.6 |
 | 194 | Bug Fixing | `S4` | Perbaikan sync/seed, aksesibilitas, golden, dan guard efek terverifikasi |
-| 195 | Regression Testing | `S4` | 52 passed, 0 failed setelah reorganisasi, integrasi efek, perbaikan Fase 1–2, Material UI, lint ketat, dan migrasi Drift |
-| 196 | Final quality validation | `P` | Otomatis, runtime final 4 tab, release build & signature lulus; validasi PRD/SRS pembimbing menyusul |
+| 195 | Regression Testing | `S4` | **77 passed, 0 failed** setelah P0-A/P1/P0-C dan validasi dokumen; 52 passed pada Fase 7 |
+| 196 | Final quality validation | `P` | Otomatis, runtime 4 tab, release build & signature lulus; validasi internal PRD/SRS selesai (`20-prd-srs-validation.md`), review pembimbing menyusul |
 
 ## 15.15 M. Deployment & Release (197–212)
 
@@ -272,13 +274,13 @@ Semua item pada seksi ini berstatus `D` (ditunda fase 2): tidak ada proyek web u
 | 203 | Deployment backend | `D` | Belum |
 | 204 | Deployment web | `D` | Web ditunda |
 | 205 | Uji web produksi | `D` | Web ditunda |
-| 206 | Android Release build | `S4` | `flutter build apk --release` lulus; `app-release.apk` 71.725.477 byte, signed release, v2/1 signer |
+| 206 | Android Release build | `S4` | `flutter build apk --release` lulus; artefak dummy verifikasi 71.725.565 byte, signed release, v2/1 signer; 71.725.477 byte adalah artefak Fase 7 |
 | 207 | Google Play Console | `D` | Distribusi APK lokal, bukan toko |
 | 208 | Unggah ke Play Store | `D` | Ditunda |
 | 209 | Apple Developer / App Store Connect | `D` | iOS ditunda |
 | 210 | Unggah ke App Store | `D` | iOS ditunda |
 | 211 | Production smoke testing | `S1` | Staging & release APK smoke lulus; produksi belum di-deploy (tidak ada deploy tanpa persetujuan) |
-| 212 | Final release | `P` | Release APK signed + smoke final 4 tab lulus; menunggu catatan revisi pembimbing; store submission tidak dilakukan |
+| 212 | Final release | `P` | Release APK signed + smoke final 4 tab lulus; validasi internal PRD/SRS selesai, menunggu catatan revisi pembimbing; store submission tidak dilakukan |
 
 ## 15.16 N. Maintenance & Continuous Improvement (213–224)
 

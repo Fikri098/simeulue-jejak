@@ -1,7 +1,7 @@
 # 9. Product Requirements Document (PRD) — Simeulue Jejak
 
-Versi: 0.1 — 18 November 2026  
-Status: Draft untuk dokumentasi tugas akhir; **belum** melalui validasi/finalisasi formal.  
+Versi: 0.2 — validasi internal 25 November 2026  
+Status: Siap untuk review pembimbing; validasi internal terhadap implementasi selesai, tetapi **belum** ada tanda tangan/finalisasi formal dari pembimbing. Rincian: [`20-prd-srs-validation.md`](20-prd-srs-validation.md).  
 Hubungan dengan rencana 224 langkah: merealisasikan bagian **A (Requirement Engineering)** dan sebagian **E (Information Architecture)**.
 
 > Catatan penamaan: rencana awal memakai nama generik **"Smart Trip"**. Produk yang dibangun memakai nama **Simeulue Jejak** sesuai keputusan yang sudah disepakati. "Smart" diartikan sebagai kemampuan komputasi (rekomendasi + itinerary + waypoint), bukan sebagai fitur tersendiri.
@@ -46,7 +46,7 @@ Hubungan dengan rencana 224 langkah: merealisasikan bagian **A (Requirement Engi
 
 ### In-scope MVP
 
-- 3 destinasi **terverifikasi** dalam satu klaster percontohan (tahap proposal; belum tersedia saat dokumen ini ditulis). Target akhir: 8–12 destinasi (tahap lanjutan).
+- 3 destinasi **terverifikasi** dalam satu klaster percontohan (tahap proposal); sudah tersedia dan di-seed ke Supabase staging saat validasi internal 25 Nov 2026. Target akhir: 8–12 destinasi (tahap lanjutan).
 - Katalog offline, pencarian/filter, detail destinasi.
 - Rekomendasi content-based + rule-based dengan penjelasan skor.
 - Itinerary harian: greedy insertion + perbaikan lokal + item terkunci.
@@ -88,7 +88,7 @@ Pembayaran, pemesanan tiket, chat, notifikasi push, login server, WebSocket/real
 | BR-08 | Jadwal yang melewati jam aktif atau gagal slot jam buka tidak dijadwalkan. | `OpeningHours.earliestSlot` |
 | BR-09 | PIN disimpan sebagai hash + salt; tidak ada plaintext dan tidak ada pemulihan di MVP. | ADR-005 |
 | BR-10 | Preferensi, PIN, itinerary, dan feedback **tidak dikirim** ke server. | [`02-architecture.md`](02-architecture.md) §2.3 |
-| BR-11 | Sinkronisasi hanya GET idempotent; retry maksimal 3 kali. | [`04-api.md`](04-api.md) §4.3 |
+| BR-11 | Sinkronisasi hanya GET idempotent; maksimal 4 percobaan otomatis dengan backoff 30/60/120/240 dtk (tanpa jitter). Retry manual `force: true` mengulang segera dan mereset penghitung. | [`04-api.md`](04-api.md) §4.3; `lib/core/sync/sync_retry_policy.dart` |
 | BR-12 | Semua data demo harus berlabel "sintetis" dan tidak boleh diklaim sebagai destinasi nyata. | Keputusan integritas data |
 
 ## 9.9 User stories
@@ -151,11 +151,12 @@ Catatan: navigasi 4 tab mengikuti [`05-design-system.md`](05-design-system.md) �
 
 ## 9.12 Ketergantungan dan asumsi
 
-- Dataset terverifikasi 3 destinasi (klaster percontohan, tahap proposal) belum tersedia ⇒ evaluasi rekomendasi secara akademik baru dapat dilakukan pada klaster percontohan; evaluasi penuh memerlukan 8–12 destinasi (tahap lanjutan).
-- Kredensial Supabase tersedia di lingkungan staging gitignored ⇒ sinkronisasi sudah diuji end-to-end; kredensial produksi tidak disimpan di repo dan rotasi material yang pernah terekspos menjadi tindakan pengguna.
-- Android SDK terdeteksi ⇒ build release APK terverifikasi (71.725.477 byte, v2/1 signer). JAVA_HOME yang dipakai untuk `apksigner` adalah JBR Android Studio, bukan path lama yang tidak valid.
+- Dataset terverifikasi 3 destinasi (klaster percontohan) sudah di-seed ke Supabase staging dan terbaca di aplikasi ⇒ evaluasi rekomendasi secara akademik dapat dilakukan pada klaster percontohan; evaluasi penuh memerlukan 8–12 destinasi (tahap lanjutan).
+- Kredensial Supabase tersedia di lingkungan staging gitignored ⇒ sinkronisasi sudah diuji end-to-end; nilai konfigurasi tidak pernah ditulis ke repo/dokumentasi. Kredensial produksi tidak disimpan di repo.
+- Android SDK terdeteksi ⇒ build release APK terverifikasi (**71.725.565 byte**, define dummy, v2/1 signer). JAVA_HOME yang dipakai untuk `apksigner` adalah JBR Android Studio, bukan path lama yang tidak valid. Penandatanganan kini memakai environment variable/repository secret; lihat [`19-p0c-release-security.md`](19-p0c-release-security.md).
 - Template pengumpulan data: [`../data/templates`](../data/templates); panduan: [`06-data-collection-guide.md`](06-data-collection-guide.md).
+- Pengukuran cold start `< 3 s` dan uji render tile offline penuh belum dicatat ⇒ klaim NFR-01/NFR-02 dibatasi pada bukti yang ada; lihat [`20-prd-srs-validation.md`](20-prd-srs-validation.md).
 
 ## 9.13 Validasi
 
-Belum dilakukan. Rencana validasi: review PRD + SRS bersama pembimbing, lalu tandatangani status "final" di dokumen ini dan di [`01-srs.md`](01-srs.md). Sampai saat itu, status tetap **draft**.
+Validasi internal terhadap implementasi dan bukti uji telah selesai pada 25 Nov 2026; hasilnya tercatat di [`20-prd-srs-validation.md`](20-prd-srs-validation.md). Temuan koreksi: FR-10/BR-10 (feedback tidak dikirim), BR-11/API §4.3 (4 percobaan, tanpa jitter), angka build/test terbaru, dan status RTM. Validasi **formal bersama pembimbing belum dilakukan**; dokumen ini berstatus "siap untuk review", bukan "final disetujui". Setelah review, tandatangani status final di sini dan di [`01-srs.md`](01-srs.md).

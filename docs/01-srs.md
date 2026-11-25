@@ -1,8 +1,8 @@
 # 1. Software Requirement Specification — Simeulue Jejak
 
-Versi: 0.1 (draft disetujui untuk fondasi)  
-Tanggal: 18 November 2026  
-Status: Dokumen perencanaan; belum menjadi kontrak rilis final.
+Versi: 0.2 — validasi internal 25 November 2026  
+Tanggal awal: 18 November 2026  
+Status: Kontrak MVP internal telah diverifikasi terhadap implementasi dan bukti uji; finalisasi akademik masih menunggu review pembimbing. Rincian: [`20-prd-srs-validation.md`](20-prd-srs-validation.md).
 
 ## 1.1 Konteks
 
@@ -48,7 +48,7 @@ Kabupaten Simeulue, Aceh, memiliki potensi destinasi alam dan budaya, tetapi inf
 | FR-07 | Indikator online/offline + antrean sync | Tinggi | Core flow tidak terblokir saat offline |
 | FR-08 | Sinkronisasi metadata via `updated_at`/versi | Sedang | Pembaruan diterapkan dalam satu transaksi lokal |
 | FR-09 | Pengaturan keterbacaan | Sedang | Ukuran teks, kontras, label TalkBack |
-| FR-10 | Masukan ringan: simpan/suka/laporkan data usang | Rendah | Tersimpan lokal dan ikut tersinkron saat tersedia |
+| FR-10 | Masukan ringan: simpan/suka/laporkan data usang | Rendah | Tersimpan lokal di Drift dengan flag `synced`; pengiriman ke server **tidak termasuk MVP** (lihat PRD BR-10 dan API §4.5) |
 
 ## 1.7 Kebutuhan nonfungsional
 
@@ -80,3 +80,15 @@ Kabupaten Simeulue, Aceh, memiliki potensi destinasi alam dan budaya, tetapi inf
 ## 1.10 Out of scope
 
 Pembayaran, tiket, chat, notifikasi push, pelacakan lokasi rombongan, autentikasi server, rekomendasi kolaboratif, dan navigasi belokan-demi-belokan.
+
+## 1.11 Hasil validasi internal (25 Nov 2026)
+
+| Kelompok | Hasil |
+|---|---|
+| FR-01–FR-05, FR-09, FR-10 | Terimplementasi dan lulus tes otomatis; rincian di [`10-rtm.md`](10-rtm.md) dan [`20-prd-srs-validation.md`](20-prd-srs-validation.md). |
+| FR-06, FR-07, FR-08 | Terimplementasi; sync runtime dan UI terverifikasi. Uji offline penuh/cold start masih terbuka. |
+| NFR-01, NFR-02 | Target tertulis tetap berlaku; pengukuran cold start dan offline penuh belum dicatat sebagai bukti formal. |
+| NFR-03–NFR-06 | Cache dibatasi 5.000 tile dan dapat direset; domain murni/audit secret/evaluasi terdocument. |
+| Koreksi dokumen | FR-10 diselaraskan dengan BR-10 (feedback tidak dikirim ke server pada MVP). |
+
+Status dokumen **siap untuk review pembimbing**, bukan klaim persetujuan final dari pembimbing.

@@ -100,6 +100,7 @@ Status        : ...
 | 25 Nov 2026 | Smoke runtime P1 dengan konfigurasi staging | `Pixel_7` / `emulator-5554`, Android 17, TalkBack ON + `font_scale=2.0`; 4 tab terdeteksi, tanpa banner demo, data nyata `Pulau Pinang 2.628, 96.155`; logcat PID 4113: 6.978 baris total, 107 baris aman, 0 `E/flutter`/`FATAL EXCEPTION`/`Force finishing`; bukti `docs/18-p1-stability-evidence.md` dan `docs/evidence/p1_stability_*` | S4 |
 | 25 Nov 2026 | P0-C keamanan rilis: signing env + audit | `android/app/build.gradle.kts` membaca `SIMEULUE_STORE_PASSWORD`/`SIMEULUE_KEY_PASSWORD`/`SIMEULUE_KEY_ALIAS`/`SIMEULUE_KEYSTORE_FILE`; password plaintext dihapus dari `android/key.properties`; `test/quality/release_signing_env_test.dart` 4 tes; `dart format` 0 file berubah; `flutter analyze` No issues found!; `flutter test --reporter compact` **77 passed, 0 failed** | S4 |
 | 25 Nov 2026 | P0-C build env & CI | Build release memakai env var (nilai tidak dicetak) → `app-release-p0c-env-verify.apk` **71.725.565 byte**, `apksigner verify` v2 true/1 signer; workflow `.github/workflows/ci.yml` memakai repository secret tanpa deploy; repo Git diinisialisasi dengan commit awal tanpa secret; bukti `docs/19-p0c-release-security.md` | S4 |
+| 25 Nov 2026 | Validasi internal PRD/SRS/API/RTM | 11 temuan: 6 terkoreksi (FR-10, BR-11/API §4.3, angka build/test, status RTM, dataset, status dokumen), 5 terbuka (kosakata UI peta, cold start/offline penuh, lifecycle, privasi/konsent, klarifikasi "web sensor"); verifikasi ulang: format 0 file berubah, analyze No issues found!, **77 passed, 0 failed**; bukti `docs/20-prd-srs-validation.md` | S4 internal; review pembimbing S1 |
 
 ## 7.6 Bug tracking
 
@@ -113,7 +114,7 @@ Status        : ...
 - Supabase lokal (port 54331/54332/54333) dan staging `tqflnvxthnfgtbaqkwmt` keduanya sudah diverifikasi: migrasi + seed, REST anon SELECT 200, RLS anon write 401 `42501` (`docs/16`).
 - Dataset terverifikasi 3 destinasi Simeulue (klaster percontohan, tahap proposal) sudah di-seed ke Supabase lokal; aplikasi dengan `FORCE_DEMO=false` memakai data nyata, bukan demo. Target akhir 8-12 destinasi (tahap lanjutan).
 - Release signing memakai keystore release dengan kredensial dari environment variable/repository secret dan terverifikasi v2/1 signer. `android/key.properties` hanya berisi penanda `env:` untuk password; fallback ke `signingConfigs.debug` sudah dihapus. Fase 3 menambahkan fail-fast, diperkuat P0-C: task release tanpa kredensial env/file gagal lebih awal dengan pesan eksplisit, sedangkan debug build tidak terpengaruh.
-- Validasi/finalisasi PRD & SRS dengan pembimbing belum dilakukan.
+- Validasi internal PRD/SRS selesai pada 25 Nov 2026 (`docs/20-prd-srs-validation.md`); finalisasi dengan pembimbing belum dilakukan. Pekerjaan terbuka yang tercatat: kosakata UI peta, pengukuran cold start, uji render offline penuh, lifecycle/process-death, privasi/konsent, dan evaluasi dataset 8–12 destinasi.
 
 ## 7.8 Uji aksesibilitas (TalkBack + ukuran teks)
 
