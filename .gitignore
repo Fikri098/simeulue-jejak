@@ -43,6 +43,13 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/build/
+
+# Golden test failure diffs are generated locally.
+/test/golden/failures/
+
+# Supabase CLI local branch pointer.
+/supabase/.branches/
 
 # Widget Preview related
 .widget_preview/
