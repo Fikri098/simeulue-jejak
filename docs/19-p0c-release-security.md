@@ -68,7 +68,7 @@ Peringatan Gradle `objectbox_flutter_libs` memakai KGP tetap non-fatal dan sudah
 
 ## 5. VCS
 
-Repository Git diinisialisasi di root proyek. `.gitignore` sudah menutup `android/key.properties`, `config.local.json`, `config.staging.json`, `.env*`, `/build/`, dan direktori hasil build. Commit awal hanya memuat file aman; tidak ada secret, keystore, atau APK yang di-commit. Remote, push, dan deploy **tidak dilakukan**.
+Repository Git diinisialisasi di root proyek. `.gitignore` sudah menutup `android/key.properties`, `config.local.json`, `config.staging.json`, `.env*`, `/build/`, `/android/build/`, `/test/golden/failures/`, `/supabase/.branches/`, dan direktori hasil build. Commit awal `197b207` hanya memuat file aman; commit lanjutan `b735762` memindahkan artefak hasil generate ke dalam ignore. Tidak ada secret, keystore, atau APK yang di-commit. Remote, push, dan deploy **tidak dilakukan**.
 
 ## 6. Kesimpulan dan sisa pekerjaan
 
