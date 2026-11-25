@@ -1,0 +1,118 @@
+﻿# Logcat aman - smoke P1 stabilitas, 25 Nov 2026
+# Sumber: adb logcat -d setelah navigasi 4 tab
+# Kriteria: baris memuat PID aplikasi atau pola E/flutter, FATAL EXCEPTION, Force finishing, AndroidRuntime
+# PID aplikasi: 4113
+# Total baris logcat: 6978
+# Baris terpilih: 107
+# E/flutter: 0
+# FATAL EXCEPTION: 0
+# Force finishing: 0
+# Teks dinamis disanitasi: URL, token JWT, dan kunci Supabase tidak disimpan.
+
+11-25 16:42:43.781   466   466 D Zygote  : Forked child process 4113
+11-25 16:42:43.784   675   711 I ActivityManager: Start proc 4113:com.simeuluejejak.simeulue_jejak/u0a233 for next-top-activity {com.simeuluejejak.simeulue_jejak/com.simeuluejejak.simeulue_jejak.MainActivity}
+11-25 16:42:43.789  4113  4113 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10233
+11-25 16:42:43.791  4113  4113 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10233/pid_4113
+11-25 16:42:43.815  4113  4113 I Zygote  : Process 4113 created for com.simeuluejejak.simeulue_jejak
+11-25 16:42:43.818  4113  4113 I .simeulue_jejak: Using generational CollectorTypeCMC GC.
+11-25 16:42:43.819  4113  4113 W .simeulue_jejak: Unexpected CPU variant for x86: x86_64.
+11-25 16:42:43.819  4113  4113 W .simeulue_jejak: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+11-25 16:42:43.956  4113  4113 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-25 16:42:44.069  4113  4113 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-25 16:42:44.070  4113  4113 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+11-25 16:42:44.088  4113  4113 D nativeloader: Configuring clns-9 for other apk /data/app/~~WPr8TrIQFbXlFsPgCgAh8w==/com.simeuluejejak.simeulue_jejak-lPk5NNsJ8NhgJ4WMqi3Hpw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~WPr8TrIQFbXlFsPgCgAh8w==/com.simeuluejejak.simeulue_jejak-lPk5NNsJ8NhgJ4WMqi3Hpw==/lib/x86_64:/data/app/~~WPr8TrIQFbXlFsPgCgAh8w==/com.simeuluejejak.simeulue_jejak-lPk5NNsJ8NhgJ4WMqi3Hpw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.simeuluejejak.simeulue_jejak
+11-25 16:42:44.288  4113  4113 V GraphicsEnvironment: Currently set values for:
+11-25 16:42:44.288  4113  4113 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-25 16:42:44.288  4113  4113 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-25 16:42:44.288  4113  4113 V GraphicsEnvironment: com.simeuluejejak.simeulue_jejak is not listed in per-application setting
+11-25 16:42:44.288  4113  4113 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+11-25 16:42:44.297  4113  4113 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-25 16:42:44.547  4113  4145 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-25 16:42:44.762  4113  4145 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+11-25 16:42:44.766  4113  4145 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+11-25 16:42:44.789  4113  4145 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+11-25 16:42:44.798  4113  4145 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+11-25 16:42:44.799  4113  4145 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-25 16:42:44.860  4113  4159 D nativeloader: Load /data/app/~~WPr8TrIQFbXlFsPgCgAh8w==/com.simeuluejejak.simeulue_jejak-lPk5NNsJ8NhgJ4WMqi3Hpw==/base.apk!/lib/x86_64/libflutter.so using class loader ns clns-9 (caller=/data/app/~~WPr8TrIQFbXlFsPgCgAh8w==/com.simeuluejejak.simeulue_jejak-lPk5NNsJ8NhgJ4WMqi3Hpw==/base.apk): ok
+11-25 16:42:44.902  4113  4164 D skia    : [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+11-25 16:42:45.112  4113  4165 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+11-25 16:42:45.076  4113  4113 W .simeulue_jejak: type=1400 audit(0.0:28): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=20932 scontext=u:r:untrusted_app_34:s0:c233,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.simeuluejejak.simeulue_jejak
+11-25 16:42:45.283  4113  4165 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+11-25 16:42:45.293  4113  4166 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+11-25 16:42:45.584  4113  4113 D nativeloader: Load /data/app/~~WPr8TrIQFbXlFsPgCgAh8w==/com.simeuluejejak.simeulue_jejak-lPk5NNsJ8NhgJ4WMqi3Hpw==/base.apk!/lib/x86_64/libdartjni.so using class loader ns clns-9 (caller=/data/app/~~WPr8TrIQFbXlFsPgCgAh8w==/com.simeuluejejak.simeulue_jejak-lPk5NNsJ8NhgJ4WMqi3Hpw==/base.apk): ok
+11-25 16:42:45.720  4113  4113 D CompatChangeReporter: Compat change id reported: 377864165; UID 10233; state: ENABLED
+11-25 16:42:45.741  4113  4113 W HWUI    : Unknown dataspace 0
+11-25 16:42:45.791  4113  4195 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+11-25 16:42:45.849  4113  4113 D FlutterGeolocator: Creating service.
+11-25 16:42:45.858  4113  4113 D FlutterGeolocator: Binding to location service.
+11-25 16:42:45.862  4113  4113 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@ddfdff5
+11-25 16:42:45.874  4113  4113 I WindowExtensionsImpl: Initializing Window Extensions, vendor API level=10, activity embedding enabled=true
+11-25 16:42:45.898  4113  4113 W UiContextUtils: Requested context is a non-UI Context. Creating a UI-Context with display: 0. Context: Context=android.app.Application@f6cd22f, of which baseContext=android.app.ContextImpl@1ad6d8c
+11-25 16:42:45.907  4113  4113 D VRI[MainActivity]: WindowInsets changed: 1080x2400 statusBars:[0,136,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,168,0,84] 
+11-25 16:42:45.914   526   620 W libbinder.ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10233 pid=4113
+11-25 16:42:45.915   526   620 W libbinder.ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10233 pid=4113
+11-25 16:42:45.915   526   620 W libbinder.ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10233 pid=4113
+11-25 16:42:45.928   526   620 W libbinder.ServiceManagerCppClient: Permission failure: android.permission.READ_FRAME_BUFFER from uid=10233 pid=4113
+11-25 16:42:45.951  4113  4113 I Surface : Creating surface for consumer unnamed-4113-0 with slotExpansion=1 for 64 slots
+11-25 16:42:45.954  4113  4113 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-25 16:42:45.981  4113  4113 I Surface : Creating surface for consumer unnamed-4113-1 with slotExpansion=1 for 64 slots
+11-25 16:42:45.988  4113  4113 I Surface : Creating surface for consumer c593db6 SurfaceView[com.simeuluejejak.simeulue_jejak/com.simeuluejejak.simeulue_jejak.MainActivity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+11-25 16:42:46.217  4113  4113 D FlutterGeolocator: Flutter engine connected. Connected engine count 1
+11-25 16:42:46.231  4113  4113 D WindowLayoutComponentImpl: Register WindowLayoutInfoListener on Context=com.simeuluejejak.simeulue_jejak.MainActivity@cc1e224, of which baseContext=android.app.ContextImpl@83c79af
+11-25 16:42:47.464  4113  4227 I HWUI    : Davey! duration=776ms; Flags=1, FrameTimelineVsyncId=15144, IntendedVsync=105456034858, Vsync=105739368180, InputEventId=0, HandleInputStart=105753136100, AnimationStart=105753178900, PerformTraversalsStart=105753271900, DrawStart=105793486000, FrameDeadline=105472701524, FrameStartTime=105750401500, FrameInterval=16666666, WorkloadTarget=16666666, AnimationTime=105739368180, SyncQueued=105799256000, SyncStart=105801412700, IssueDrawCommandsStart=105802021300, SwapBuffers=106114707500, FrameCompleted=106234193800, DequeueBufferDuration=80194600, QueueBufferDuration=21167400, GpuCompleted=106153368900, SwapBuffersCompleted=106234193800, DisplayPresentTime=133435924783724, CommandSubmissionCompleted=106114707500, 
+11-25 16:42:47.500   675  1196 D ConnectivityService: requestNetwork for uid/pid:10233/4113 activeRequest: null callbackRequest: 183 [NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10233 RequestorUid: 10233 RequestorPkg: com.simeuluejejak.simeulue_jejak UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC
+11-25 16:42:47.714  4113  4113 D InsetsController: hide(ime())
+11-25 16:42:47.715  4113  4113 I ImeTracker: com.simeuluejejak.simeulue_jejak:ed72dae4: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-25 16:42:49.666  4113  4164 D DesktopExperienceFlags: Toggle override initialized to: false
+11-25 16:42:50.119  4113  4247 D ProfileInstaller: Installing profile for com.simeuluejejak.simeulue_jejak
+11-25 16:42:53.606  2345  2368 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-IdentityCredentialsPlatform.optional_264531100800.apk has no usable artifacts
+11-25 16:42:58.932  4294  4294 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-25 16:42:59.002  4294  4294 I AndroidRuntime: Using default boot image
+11-25 16:42:59.002  4294  4294 I AndroidRuntime: Leaving lock profiling enabled
+11-25 16:43:00.253  4294  4294 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-25 16:43:01.815  4113  4118 I .simeulue_jejak: NativeAlloc concurrent mark compact GC freed 2158KB AllocSpace bytes, 1(32KB) LOS objects, 49% free, 2329KB/4659KB, paused 2.440ms,9.894ms total 68.468ms
+11-25 16:43:01.856  4294  4294 D AndroidRuntime: Shutting down VM
+11-25 16:43:02.857  2345  2368 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-IdentityCredentialsPlatform.optional_264531100800.apk has no usable artifacts
+11-25 16:43:10.059  2345  2368 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-IdentityCredentialsPlatform.optional_264531100800.apk has no usable artifacts
+11-25 16:43:12.099  4407  4407 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-25 16:43:12.106  4407  4407 I AndroidRuntime: Using default boot image
+11-25 16:43:12.106  4407  4407 I AndroidRuntime: Leaving lock profiling enabled
+11-25 16:43:12.256  4407  4407 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-25 16:43:13.358  4407  4407 D AndroidRuntime: Shutting down VM
+11-25 16:43:19.152  2345  2345 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-IdentityCredentialsPlatform.optional_264531100800.apk has no usable artifacts
+11-25 16:43:23.803  4508  4508 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-25 16:43:23.807  4508  4508 I AndroidRuntime: Using default boot image
+11-25 16:43:23.807  4508  4508 I AndroidRuntime: Leaving lock profiling enabled
+11-25 16:43:23.926  4508  4508 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-25 16:43:24.990  4508  4508 D AndroidRuntime: Shutting down VM
+11-25 16:43:28.887  2345  2345 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-IdentityCredentialsPlatform.optional_264531100800.apk has no usable artifacts
+11-25 16:43:33.782  4592  4592 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-25 16:43:33.803  4592  4592 I AndroidRuntime: Using default boot image
+11-25 16:43:33.803  4592  4592 I AndroidRuntime: Leaving lock profiling enabled
+11-25 16:43:34.042  4592  4592 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-25 16:43:35.179  4592  4592 D AndroidRuntime: Shutting down VM
+11-25 16:43:36.596   675  1604 D MediaSessionService: dispatchVolumeKeyEvent, pkg=com.simeuluejejak.simeulue_jejak, opPkg=com.simeuluejejak.simeulue_jejak, pid=4113, uid=10233, asSystem=true, event=KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_VOLUME_DOWN, scanCode=114, metaState=0, flags=0x8, repeatCount=0, eventTime=154595545000, downTime=154595545000, deviceId=0, source=0x301, displayId=0 }, stream=-2147483648, musicOnly=false
+11-25 16:43:36.599   675  1604 D MediaSessionService: Adjusting suggestedStream=-2147483648 by -1. flags=4113, preferSuggestedStream=false, session=null
+11-25 16:43:36.601   675  1865 D MediaSessionService: dispatchVolumeKeyEvent, pkg=com.simeuluejejak.simeulue_jejak, opPkg=com.simeuluejejak.simeulue_jejak, pid=4113, uid=10233, asSystem=true, event=KeyEvent { action=ACTION_UP, keyCode=KEYCODE_VOLUME_DOWN, scanCode=114, metaState=0, flags=0x8, repeatCount=0, eventTime=154694626000, downTime=154595545000, deviceId=0, source=0x301, displayId=0 }, stream=-2147483648, musicOnly=false
+11-25 16:43:36.923   675  1640 D MediaSessionService: dispatchVolumeKeyEvent, pkg=com.simeuluejejak.simeulue_jejak, opPkg=com.simeuluejejak.simeulue_jejak, pid=4113, uid=10233, asSystem=true, event=KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_VOLUME_DOWN, scanCode=114, metaState=0, flags=0x8, repeatCount=0, eventTime=155432472000, downTime=155432472000, deviceId=0, source=0x301, displayId=0 }, stream=-2147483648, musicOnly=false
+11-25 16:43:36.923   675  1640 D MediaSessionService: Adjusting suggestedStream=-2147483648 by -1. flags=4113, preferSuggestedStream=false, session=null
+11-25 16:43:36.928   675  1805 D MediaSessionService: dispatchVolumeKeyEvent, pkg=com.simeuluejejak.simeulue_jejak, opPkg=com.simeuluejejak.simeulue_jejak, pid=4113, uid=10233, asSystem=true, event=KeyEvent { action=ACTION_UP, keyCode=KEYCODE_VOLUME_DOWN, scanCode=114, metaState=0, flags=0x8, repeatCount=0, eventTime=155557139000, downTime=155432472000, deviceId=0, source=0x301, displayId=0 }, stream=-2147483648, musicOnly=false
+11-25 16:43:39.210  2345  2345 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-IdentityCredentialsPlatform.optional_264531100800.apk has no usable artifacts
+11-25 16:43:46.127  4113  4113 I HWUI    : Using FreeType backend (prop=Auto)
+11-25 16:43:46.152  4113  4113 I ImeTracker: com.simeuluejejak.simeulue_jejak:19a29f58: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+11-25 16:43:46.156  4113  4113 D InsetsController: show(ime())
+11-25 16:43:46.156  4113  4113 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+11-25 16:43:46.204  4113  4113 I ImeTracker: com.simeuluejejak.simeulue_jejak:5b2c4409: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+11-25 16:43:46.204  4113  4113 D InsetsController: show(ime())
+11-25 16:43:46.204  4113  4113 I ImeTracker: com.simeuluejejak.simeulue_jejak:5b2c4409: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+11-25 16:43:46.210  4113  4113 I AssistStructure: Flattened final assist data: 452 bytes, containing 1 windows, 3 views
+11-25 16:43:47.351  4113  4113 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@724ebfc
+11-25 16:43:48.139  4113  4113 D VRI[MainActivity]: WindowInsets changed: ime:[0,0,0,883] 
+11-25 16:43:48.155  4113  4113 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.simeuluejejak.simeulue_jejak
+11-25 16:43:48.464  4113  4113 I ImeTracker: system_server:648ae72: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+11-25 16:43:48.468  4113  4113 I ImeTracker: com.simeuluejejak.simeulue_jejak:19a29f58: onShown
+11-25 16:43:48.477  4113  4113 D VRI[MainActivity]: WindowInsets changed: ime:[0,0,0,1111] 
+11-25 16:43:49.353  2345  2368 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-IdentityCredentialsPlatform.optional_264531100800.apk has no usable artifacts
+11-25 16:43:59.203  2345  2368 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-IdentityCredentialsPlatform.optional_264531100800.apk has no usable artifacts
+11-25 16:44:09.523  2345  2368 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-IdentityCredentialsPlatform.optional_264531100800.apk has no usable artifacts
+11-25 16:44:19.090  2345  2345 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-IdentityCredentialsPlatform.optional_264531100800.apk has no usable artifacts

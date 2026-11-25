@@ -1,0 +1,4 @@
+from_id,to_id,mode,duration_min,distance_km,verified_at,source,notes
+ed722f86-1744-403a-8ebe-a55c32028c83,76de5a68-4ef3-4c2d-a6a0-4a7e294158f6,motor,62,30.9,2026-11-21T00:00:00Z,estimasi_peta,Estimasi haversine; bukan pengukuran lapangan.
+76de5a68-4ef3-4c2d-a6a0-4a7e294158f6,6698113e-1bff-4100-88f8-721c3948d090,motor,30,14.8,2026-11-21T00:00:00Z,estimasi_peta,Estimasi haversine; bukan pengukuran lapangan.
+6698113e-1bff-4100-88f8-721c3948d090,ed722f86-1744-403a-8ebe-a55c32028c83,motor,61,30.5,2026-11-21T00:00:00Z,estimasi_peta,Estimasi haversine; bukan pengukuran lapangan.

@@ -1,0 +1,19 @@
+# Template metadata penandatanganan release (tanpa password plaintext).
+#
+# Disarankan: jangan buat key.properties sama sekali. Sediakan keempat
+# environment variable berikut dari secret manager / GitHub Actions secret:
+#
+#   SIMEULUE_STORE_PASSWORD   password keystore
+#   SIMEULUE_KEY_PASSWORD     password key
+#   SIMEULUE_KEY_ALIAS        alias key (nilai lama tidak diubah di sini)
+#   SIMEULUE_KEYSTORE_FILE    path absolut ke file .jks/.keystore
+#
+# Jika ingin mempertahankan file lokal untuk metadata non-sensitif, salin
+# template ini ke "key.properties" (sudah di-.gitignore) dan isi hanya path
+# keystore serta alias. Password cukup ditandai `env:...` agar Gradle menolak
+# build bila environment variable belum disediakan.
+
+storePassword=env:SIMEULUE_STORE_PASSWORD
+keyPassword=env:SIMEULUE_KEY_PASSWORD
+keyAlias=env:SIMEULUE_KEY_ALIAS
+storeFile=env:SIMEULUE_KEYSTORE_FILE

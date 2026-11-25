@@ -1,0 +1,2 @@
+from_id,to_id,mode,duration_min,distance_km,verified_at,source,notes
+TBD,TBD,motor,45,12.5,TBD,estimasi_peta,[Contoh: kondisi jalan berubah di km 3]

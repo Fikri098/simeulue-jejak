@@ -1,0 +1,2 @@
+scenario_id,interests,available_hours,mobility,transport,start_point,expected_relevance_note
+S01,alam;pantai,4,normal,motor,[Titik awal], [Disusun verifikator tanpa melihat skor]

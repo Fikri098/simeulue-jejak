@@ -1,0 +1,48 @@
+﻿11-25 15:33:47.809 I/libprocessgroup( 6231): Created cgroup /sys/fs/cgroup/apps/uid_10233
+11-25 15:33:47.810 I/libprocessgroup( 6231): Created cgroup /sys/fs/cgroup/apps/uid_10233/pid_6231
+11-25 15:33:47.817 I/Zygote  ( 6231): Process 6231 created for com.simeuluejejak.simeulue_jejak
+11-25 15:33:47.817 I/.simeulue_jejak( 6231): Using generational CollectorTypeCMC GC.
+11-25 15:33:47.818 W/.simeulue_jejak( 6231): Unexpected CPU variant for x86: x86_64.
+11-25 15:33:47.818 W/.simeulue_jejak( 6231): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+11-25 15:33:47.831 D/nativeloader( 6231): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-25 15:33:47.880 D/ApplicationLoaders( 6231): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-25 15:33:47.880 D/ApplicationLoaders( 6231): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+11-25 15:33:47.895 D/nativeloader( 6231): Configuring clns-9 for other apk /data/app/~~OjzGH9ZH9U4DEjanDgSgoA==/com.simeuluejejak.simeulue_jejak-7mXJg3sIoCFJlYm0Ab5LRQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~OjzGH9ZH9U4DEjanDgSgoA==/com.simeuluejejak.simeulue_jejak-7mXJg3sIoCFJlYm0Ab5LRQ==/lib/x86_64:/data/app/~~OjzGH9ZH9U4DEjanDgSgoA==/com.simeuluejejak.simeulue_jejak-7mXJg3sIoCFJlYm0Ab5LRQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.simeuluejejak.simeulue_jejak
+11-25 15:33:47.979 V/GraphicsEnvironment( 6231): Currently set values for:
+11-25 15:33:47.979 V/GraphicsEnvironment( 6231):   angle_gl_driver_selection_pkgs=[]
+11-25 15:33:47.979 V/GraphicsEnvironment( 6231):   angle_gl_driver_selection_values=[]
+11-25 15:33:47.979 V/GraphicsEnvironment( 6231): com.simeuluejejak.simeulue_jejak is not listed in per-application setting
+11-25 15:33:47.980 V/GraphicsEnvironment( 6231): No special selections for ANGLE, returning default driver choice
+11-25 15:33:47.981 V/GraphicsEnvironment( 6231): Neither updatable production driver nor prerelease driver is supported.
+11-25 15:33:48.060 I/DisplayManager( 6231): Choreographer implicitly registered for the refresh rate.
+11-25 15:33:48.117 I/GFXSTREAM( 6231): [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+11-25 15:33:48.117 I/GFXSTREAM( 6231): [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+11-25 15:33:48.119 W/libc    ( 6231): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+11-25 15:33:48.161 W/HWUI    ( 6231): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+11-25 15:33:48.163 W/HWUI    ( 6231): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-25 15:33:48.232 D/nativeloader( 6231): Load /data/app/~~OjzGH9ZH9U4DEjanDgSgoA==/com.simeuluejejak.simeulue_jejak-7mXJg3sIoCFJlYm0Ab5LRQ==/base.apk!/lib/x86_64/libflutter.so using class loader ns clns-9 (caller=/data/app/~~OjzGH9ZH9U4DEjanDgSgoA==/com.simeuluejejak.simeulue_jejak-7mXJg3sIoCFJlYm0Ab5LRQ==/base.apk): ok
+11-25 15:33:48.245 D/skia    ( 6231): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+11-25 15:33:48.302 W/.simeulue_jejak( 6231): type=1400 audit(0.0:26): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=24401 scontext=u:r:untrusted_app_34:s0:c233,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.simeuluejejak.simeulue_jejak
+11-25 15:33:48.323 W/libc    ( 6231): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+11-25 15:33:48.447 I/flutter ( 6231): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+11-25 15:33:48.463 W/libc    ( 6231): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+11-25 15:33:48.673 D/nativeloader( 6231): Load /data/app/~~OjzGH9ZH9U4DEjanDgSgoA==/com.simeuluejejak.simeulue_jejak-7mXJg3sIoCFJlYm0Ab5LRQ==/base.apk!/lib/x86_64/libdartjni.so using class loader ns clns-9 (caller=/data/app/~~OjzGH9ZH9U4DEjanDgSgoA==/com.simeuluejejak.simeulue_jejak-7mXJg3sIoCFJlYm0Ab5LRQ==/base.apk): ok
+11-25 15:33:48.721 D/CompatChangeReporter( 6231): Compat change id reported: 377864165; UID 10233; state: ENABLED
+11-25 15:33:48.731 W/HWUI    ( 6231): Unknown dataspace 0
+11-25 15:33:48.763 W/libc    ( 6231): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+11-25 15:33:48.777 D/FlutterGeolocator( 6231): Creating service.
+11-25 15:33:48.777 D/FlutterGeolocator( 6231): Binding to location service.
+11-25 15:33:48.779 D/WindowOnBackDispatcher( 6231): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@d50a2ea
+11-25 15:33:48.782 I/WindowExtensionsImpl( 6231): Initializing Window Extensions, vendor API level=10, activity embedding enabled=true
+11-25 15:33:48.787 W/UiContextUtils( 6231): Requested context is a non-UI Context. Creating a UI-Context with display: 0. Context: Context=android.app.Application@f2f32e9, of which baseContext=android.app.ContextImpl@3943c3e
+11-25 15:33:48.792 D/VRI[MainActivity]( 6231): WindowInsets changed: 1080x2400 statusBars:[0,136,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,168,0,84] 
+11-25 15:33:48.801 I/Surface ( 6231): Creating surface for consumer unnamed-6231-0 with slotExpansion=1 for 64 slots
+11-25 15:33:48.802 I/Surface ( 6231): Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-25 15:33:48.808 I/Surface ( 6231): Creating surface for consumer unnamed-6231-1 with slotExpansion=1 for 64 slots
+11-25 15:33:48.810 I/Surface ( 6231): Creating surface for consumer d0ec6d8 SurfaceView[com.simeuluejejak.simeulue_jejak/com.simeuluejejak.simeulue_jejak.MainActivity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+11-25 15:33:48.946 D/FlutterGeolocator( 6231): Flutter engine connected. Connected engine count 1
+11-25 15:33:48.952 D/WindowLayoutComponentImpl( 6231): Register WindowLayoutInfoListener on Context=com.simeuluejejak.simeulue_jejak.MainActivity@7399516, of which baseContext=android.app.ContextImpl@db16e69
+11-25 15:33:49.207 D/InsetsController( 6231): hide(ime())
+11-25 15:33:49.207 I/ImeTracker( 6231): com.simeuluejejak.simeulue_jejak:172e7b07: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-25 15:33:49.258 D/DesktopExperienceFlags( 6231): Toggle override initialized to: false
+11-25 15:33:53.379 D/ProfileInstaller( 6231): Installing profile for com.simeuluejejak.simeulue_jejak
