@@ -73,3 +73,13 @@ Keterbatasan: artefak yang diuji tetap RC verifikasi dengan konfigurasi dummy, b
 | D_itunda | Placeholder akademik/revisi pembimbing (A1/A3) dan dataset 8–12 destinasi + perangkat fisik menengah (C2/C3) menunggu data nyata |
 
 Artefak RC ini tetap **bukan artefak produksi**. Pipeline Firebase juga akan mendistribusikan artefak verifikasi dengan konfigurasi dummy, bukan rilis produksi.
+
+## 26.7 Perbaikan lingkungan build — 30 Nov 2026
+
+| Item | Hasil |
+|---|---|
+| `JAVA_HOME` sebelum perbaikan | `C:\fikri\jdk17\jdk-17.0.21+9` — direktori tidak ada |
+| `JAVA_HOME` setelah perbaikan | `C:\fikri\jdk` — OpenJDK 17.0.21 (Temurin), `java.exe` dan `keytool.exe` tersedia |
+| Metode | `setx JAVA_HOME` pada level pengguna; tidak ada perubahan kode atau konfigurasi repositori |
+| Verifikasi | `flutter test test/quality/secret_audit_test.dart --reporter compact`: **2 passed**; `verify_proposal.py`: `PASS all proposal checks` |
+| Dampak | Build berikutnya tidak memerlukan override `JAVA_HOME` per proses; gate PR-1 tetap terpenuhi |

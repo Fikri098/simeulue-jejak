@@ -56,7 +56,7 @@ PIN pengguna adalah data lokal berbentuk hash bergaram, bukan kredensial server,
 
 | Urutan | Aksi | Prasyarat |
 |---|---|---|
-| 1 | Perbaiki `JAVA_HOME` lokal ke JDK valid | Keputusan lingkungan developer |
+| 1 | Perbaiki `JAVA_HOME` lokal ke JDK valid — **selesai 30 Nov 2026** | Selesai; rincian di `docs/26` §26.7 |
 | 2 | Ukur NFR-02 pada perangkat fisik menengah | Perangkat tersedia |
 | 3 | Kumpulkan dan verifikasi 8–12 destinasi | Sumber nyata dan tanggal verifikasi |
 | 4 | Ulangi smoke F-10 di emulator bersih | Emulator tanpa aplikasi pengganggu |
@@ -84,6 +84,7 @@ Hasil verifikasi hanya boleh diklaim setelah perintah benar-benar dijalankan.
 
 ## 27.7 Status akhir saat dokumen dibuat
 
+- `JAVA_HOME` level pengguna sudah diperbaiki ke JDK 17 valid; tidak ada kredensial yang berubah.
 - Remote masih bare repository lokal; remote publik belum tersedia.
 - Artefak rilis masih verifikasi dengan kunci sementara, bukan kunci produksi.
 - Firebase job sudah ada di CI tetapi belum dijalankan.
