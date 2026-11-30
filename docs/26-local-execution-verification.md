@@ -1,0 +1,48 @@
+# 26. Verifikasi Eksekusi Lokal — 30 Nov 2026
+
+Dokumen ini mencatat eksekusi bertahap yang diminta setelah commit proposal `e9ae2b2`. Ruang lingkupnya adalah **push ke remote lokal**, **build release verifikasi**, dan **deploy lokal ke emulator**. Ini **bukan** push ke remote publik, bukan rilis produksi, bukan unggahan Play Store, dan bukan persetujuan produksi. Aplikasi tetap **belum production ready**.
+
+## 26.1 Commit dan push
+
+| Item | Hasil |
+|---|---|
+| Commit | `e9ae2b2` — `docs: expand proposal chapters IV-V and regenerate artifacts` |
+| Remote sebelum eksekusi | `git remote -v` kosong; tidak ada URL remote yang diberikan |
+| Remote yang dipakai | Bare repository lokal di direktori temp sebagai remote simulasi (`origin`) |
+| Cabang terpush | `master` lokal → `main` dan `master` di `origin` |
+| Verifikasi | `git ls-remote --heads origin` menunjukkan kedua refs mengarah ke `e9ae2b2` |
+| Batasan | Remote lokal tidak Menggantikan remote publik; CI belum dijalankan karena workflow tidak berjalan pada remote lokal ini |
+
+## 26.2 Build release verifikasi
+
+| Item | Hasil |
+|---|---|
+| Keystore | Keystore sementara JKS dibuat di direktori temp dan dihapus setelah proses |
+| Kredensial | Variabel signing disuntikkan hanya sebagai environment variable pada proses build; nilai tidak dicetak, tidak disimpan, dan tidak di-commit |
+| Konfigurasi | `--dart-define=FORCE_DEMO=false`, `SUPABASE_URL` dan `SUPABASE_ANON_KEY` memakai nilai dummy seperti pola CI |
+| Perintah | `flutter build apk --release` |
+| Artefak | `build/app/outputs/flutter-apk/app-release.apk`, disalin menjadi `app-release-verify-local.apk` |
+| Ukuran | 68,7 MB (perkiraan yang dilaporkan Flutter) |
+| Tanda tangan | `apksigner verify -v`: skema v2 `true`, 1 signer, v1/v3/v3.1/v3.2/v4 `false` |
+| Signer | `CN=Simeulue Verification, OU=Local, O=Local, L=Local, ST=Local, C=ID` |
+| Batasan | Ini artefak verifikasi pipeline, **bukan artefak produksi**; tidak ada rotasi kunci produksi |
+
+## 26.3 Deploy lokal ke emulator
+
+| Item | Hasil |
+|---|---|
+| Target | `emulator-5554` (`adb devices` → `device`) |
+| Paket | `com.simeuluejejak.simeulue_jejak` |
+| Install | Paket lama dengan tanda tangan berbeda di-uninstall lebih dulu, lalu `adb install` berhasil |
+| Peluncuran | `monkey -p com.simeuluejejak.simeulue_jejak -c android.intent.category.LAUNCHER 1` → `Events injected: 1` |
+| Log | Tidak ada `FATAL EXCEPTION` atau `E/flutter` pada 300 baris logcat terakhir |
+| UI | Dialog **Kebijakan Privasi** dengan **Nanti**/**Setuju** muncul; setelah **Nanti** dipilih, tab `Jelajah`, `Rencana`, `Peta`, `Profil` terdeteksi (`Tab 1 of 4`–`Tab 4 of 4`) |
+| Perilaku yang diharapkan | Status `Gagal sync` dan `Semua, 0 item` muncul karena konfigurasi Supabase memakai dummy; ini bukan kegagalan aplikasi |
+| Batasan | Deploy hanya ke emulator lokal; tidak ada deploy produksi, migrasi produksi, atau unggahan toko |
+
+## 26.4 Status setelah eksekusi
+
+- Commit proposal dan catatan bukti ini tersedia di cabang lokal `master` serta di `origin/main` dan `origin/master` (remote lokal).
+- Build release verifikasi dan install emulator berhasil dengan pembatasan yang dinyatakan di atas.
+- Masih terbuka: remote Git publik, target deploy produksi, kredensial signing produksi, review pembimbing, dataset 8–12 destinasi, perangkat fisik menengah, dan NFR-02.
+- Tidak ada nilai `config.staging.json`, password, atau isi keystore yang ditampilkan, disalin, atau didokumentasikan.
