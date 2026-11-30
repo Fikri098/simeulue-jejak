@@ -52,3 +52,21 @@ Dokumen ini mencatat eksekusi bertahap yang diminta setelah commit proposal `e9a
 Smoke runtime khusus F-10 dijalankan pada APK verifikasi yang sama di `emulator-5554`. Hasilnya: **Nanti** tidak menyimpan persetujuan, **Setuju** persisten setelah peluncuran ulang, halaman kebijakan dapat dibuka dari Profil, dan dialog konfirmasi **Hapus data pribadi?** muncul dengan tombol **Batal**/**Hapus**. `logcat` tidak menunjukkan `FATAL EXCEPTION` atau `E/flutter`.
 
 Keterbatasan: aplikasi lain di emulator berulang kali merebut fokus setelah penghapusan, sehingga status Profil pasca-hapus tidak diverifikasi lewat UI dump. Untuk FC-03, bukti tetap bertumpu pada unit/widget test `S4`, bukan klaim runtime penuh. Rincian ada di `docs/25` §25.10 dan `docs/evidence/f10_runtime_smoke.txt`.
+
+## 26.6 Release candidate verifikasi dan pipeline distribusi — 30 Nov 2026
+
+| Item | Hasil |
+|---|---|
+| Remote | `origin` tetap bare repository lokal; tidak ada remote publik yang dapat dibuat tanpa akun/host. Commit `a4d162d` sudah terpush ke `main` dan `master`. |
+| RC | `app-release-verify-a4d162d.apk`, dibangun dari HEAD `a4d162d` |
+| Ukuran | 72.053.473 byte |
+| SHA-256 | `B7001323D44EF2329EE0FBF0888978F26CD4C57F5904716D71EFF215C98C9400` |
+| Tanda tangan | `apksigner verify -v`: v2 `true`, 1 signer, CN=Simeulue Verification |
+| Kunci | Keystore JKS sementara dibuat di temp dan dihapus setelah build; tidak ada kunci produksi yang dipakai atau diputar |
+| Deploy lokal | Paket lama di-uninstall, RC diinstal ke `emulator-5554`, diluncurkan lewat `am start -n .../MainActivity` |
+| Smoke RC | Dialog privasi muncul; setelah **Setuju**, 4 tab terdeteksi; 0 `FATAL EXCEPTION`/`E/flutter` |
+| Pipeline | `.github/workflows/ci.yml` mendapat job `deploy-firebase` yang hanya jalan pada `workflow_dispatch`, memakai `FIREBASE_TOKEN`, `FIREBASE_PROJECT`, `FIREBASE_APP_ID` dari secrets, dan grup `internal` |
+| Eksekusi deploy Firebase | **Belum dijalankan** karena token/project/app ID belum tersedia; konfigurasi saja yang dibuat |
+| D_itunda | Placeholder akademik/revisi pembimbing (A1/A3) dan dataset 8–12 destinasi + perangkat fisik menengah (C2/C3) menunggu data nyata |
+
+Artefak RC ini tetap **bukan artefak produksi**. Pipeline Firebase juga akan mendistribusikan artefak verifikasi dengan konfigurasi dummy, bukan rilis produksi.

@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main, develop]
   pull_request:
@@ -77,3 +78,44 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 7
+
+  deploy-firebase:
+    name: Deploy ke Firebase App Distribution (internal)
+    needs: build-release
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: firebase-internal
+    steps:
+      - name: Unduh APK verifikasi
+        uses: actions/download-artifact@v4
+        with:
+          name: app-release-ci-verify
+          path: build/app/outputs/flutter-apk
+
+      # Token, project, dan app ID dibaca dari repository/org secrets.
+      # Nilai tidak ditampilkan di log dan tidak disimpan di repositori.
+      - name: Distribusikan ke grup internal
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          FIREBASE_PROJECT: ${{ secrets.FIREBASE_PROJECT }}
+          FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+        run: |
+          test -n "$FIREBASE_TOKEN" || {
+            echo "::error::FIREBASE_TOKEN belum diset di secrets"
+            exit 1
+          }
+          test -n "$FIREBASE_PROJECT" || {
+            echo "::error::FIREBASE_PROJECT belum diset di secrets"
+            exit 1
+          }
+          test -n "$FIREBASE_APP_ID" || {
+            echo "::error::FIREBASE_APP_ID belum diset di secrets"
+            exit 1
+          }
+          npm install -g firebase-tools@14
+          firebase appdistribution:distribute build/app/outputs/flutter-apk/app-release.apk \
+            --app "$FIREBASE_APP_ID" \
+            --project "$FIREBASE_PROJECT" \
+            --groups internal \
+            --token "$FIREBASE_TOKEN" \
+            --release-notes "Verification build ${GITHUB_SHA::7} — bukan produksi"
