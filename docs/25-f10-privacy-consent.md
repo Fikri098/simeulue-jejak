@@ -1,6 +1,6 @@
 # 25. F-10 — Kebijakan privasi, persetujuan lokal, dan penghapusan data — 29 Nov 2026
 
-Status dokumen: **validasi internal**, bukan persetujuan pembimbing dan bukan klaim production ready. F-10 ditutup hanya untuk ruang lingkup yang diputuskan pengguna pada 29 Nov 2026. Smoke runtime khusus F-10 ditambahkan pada 30 Nov 2026 dengan keterbatasan yang dijelaskan di §25.10. Aplikasi tetap **belum production ready** karena NFR-02 berstatus `P`, render offline artefak rilis/dataset nyata belum diuji, placeholder proposal belum diisi, dan review pembimbing belum dilakukan.
+Status dokumen: **validasi internal**, bukan persetujuan pembimbing dan bukan klaim production ready. F-10 ditutup hanya untuk ruang lingkup yang diputuskan pengguna pada 29 Nov 2026. Smoke runtime khusus F-10 diselesaikan pada 30 Nov 2026 dengan hasil yang dijelaskan di §25.10. Aplikasi tetap **belum production ready** karena NFR-02 berstatus `P`, render offline artefak rilis/dataset nyata belum diuji, placeholder proposal belum diisi, dan review pembimbing belum dilakukan.
 
 ## 25.1 Keputusan pengguna
 
@@ -104,7 +104,9 @@ Aplikasi tetap **belum production ready**. Pekerjaan terbuka yang tidak berubah:
 | Kebijakan | Halaman kebijakan dapat dibuka dari Profil; bagian isi kebijakan terdeteksi |
 | Hapus data | Dialog konfirmasi "Hapus data pribadi?" dengan **Batal**/**Hapus** terdeteksi dan tombol **Hapus** ditekan |
 | Log | `logcat -d -t 300`: 0 `FATAL EXCEPTION` dan 0 `E/flutter` |
-| Keterbatasan | Aplikasi lain (`com.codelab.simulator`) berulang kali merebut fokus setelah penghapusan, sehingga status Profil pasca-hapus tidak dapat dipastikan lewat UI dump. Status FC-03 tetap bersandar pada unit/widget test `S4`, bukan klaim runtime penuh. |
-| Bukti | `docs/evidence/f10_runtime_smoke.txt` |
+| State pasca-hapus | Setelah **Hapus** dan peluncuran ulang, dialog tidak muncul dan teks "Kebijakan privasi versi 1.0 telah disetujui." tetap terdeteksi (`consent_retained=True`, `dialog_absent=True`) |
+| Penanganan gangguan | `com.codelab.simulator` dihentikan sebelum setiap peluncuran dan aplikasi dibuka dengan `am start -n .../MainActivity`; bagian Privasi digulir dua kali agar tombol terlihat |
+| Keterbatasan | Artefak yang diuji adalah RC verifikasi dengan konfigurasi dummy, bukan build produksi; perangkat fisik menengah belum tersedia. FC-03 kini didukung baik oleh unit/widget test `S4` maupun smoke runtime ini. |
+| Bukti | `docs/evidence/f10_runtime_smoke_clean.txt` (menggantikan `f10_runtime_smoke.txt` sebagai catatan historis) |
 
 Smoke ini melengkapi verifikasi statik/otomatis sebelumnya, tetapi tidak mengubah status F-10 menjadi produksi.

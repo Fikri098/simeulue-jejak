@@ -2,7 +2,7 @@
 
 ## 21.1 Tujuan dan ruang lingkup
 
-Mengonfirmasi bahwa APK release terakhir masih berjalan dengan baik setelah seluruh perbaikan (Fase 3–7, P0-A, P1, P0-C) dan koreksi dokumentasi. Ini adalah **verifikasi akhir internal**, bukan deploy, rilis toko, atau persetujuan produksi. Pembaruan F-07 pada 26 Nov 2026 diverifikasi lewat unit test; smoke runtime tidak diulang (§21.8). Pembaruan F-08 (26–27 Nov), F-09 (27 Nov serta verifikasi ulang 29 Nov), dan F-10 (29 Nov) tercatat di §21.9–§21.11 dengan batasan yang dinyatakan eksplisit.
+Mengonfirmasi bahwa APK release terakhir masih berjalan dengan baik setelah seluruh perbaikan (Fase 3–7, P0-A, P1, P0-C) dan koreksi dokumentasi. Ini adalah **verifikasi akhir internal**, bukan deploy, rilis toko, atau persetujuan produksi. Pembaruan F-07 pada 26 Nov 2026 diverifikasi lewat unit test; smoke runtime tidak diulang (§21.8). Pembaruan F-08 (26–27 Nov), F-09 (27 Nov serta verifikasi ulang 29 Nov), dan F-10 (29 Nov) tercatat di §21.9–§21.11; eksekusi lanjutan 30 Nov tercatat di §21.12 dengan batasan yang dinyatakan eksplisit.
 
 ## 21.2 Artefak dan batasan
 
@@ -60,7 +60,7 @@ Catatan historis: screenshot dan UI dump 25 Nov masih menampilkan `Cache peta: u
 
 ## 21.6 Kesimpulan
 
-Aplikasi **berjalan dengan baik pada cakupan yang diuji**: APK release terpasang, empat tab tetap fungsional dengan TalkBack dan teks besar, tidak ada error Flutter/FATAL, dan pesan kegagalan jaringan tetap aman. Status aplikasi **belum production ready** karena pekerjaan terbuka yang tercatat di [`20-prd-srs-validation.md`](20-prd-srs-validation.md): konsistensi UI-ready rilis pada perangkat fisik menengah, render offline dengan dataset nyata, bukti runtime khusus F-10, dan review pembimbing. F-07 telah dikoreksi di kode dan unit test; label barunya tampil pada UI dump F-08. Cold start dan render offline fungsional memiliki bukti terbatas di [`22-f08-performance-offline-evidence.md`](22-f08-performance-offline-evidence.md). F-09 memiliki analisis, baseline runtime, patch, dan verifikasi ulang 29 Nov di [`23-f09-lifecycle-state-restoration.md`](23-f09-lifecycle-state-restoration.md) §23.9; F-09 ditutup untuk ruang lingkup yang disepakati. F-10 (§21.11) menyelesaikan kebijakan privasi/konsent lokal sesuai ruang lingkup yang disepakati; keduanya tidak mengubah status produksi aplikasi.
+Aplikasi **berjalan dengan baik pada cakupan yang diuji**: APK release terpasang, empat tab tetap fungsional dengan TalkBack dan teks besar, tidak ada error Flutter/FATAL, dan pesan kegagalan jaringan tetap aman. Status aplikasi **belum production ready** karena pekerjaan terbuka yang tercatat di [`20-prd-srs-validation.md`](20-prd-srs-validation.md): konsistensi UI-ready rilis pada perangkat fisik menengah, render offline dengan dataset nyata, dan review pembimbing. F-07 telah dikoreksi di kode dan unit test; label barunya tampil pada UI dump F-08. Cold start dan render offline fungsional memiliki bukti terbatas di [`22-f08-performance-offline-evidence.md`](22-f08-performance-offline-evidence.md). F-09 memiliki analisis, baseline runtime, patch, dan verifikasi ulang 29 Nov di [`23-f09-lifecycle-state-restoration.md`](23-f09-lifecycle-state-restoration.md) §23.9; F-09 ditutup untuk ruang lingkup yang disepakati. F-10 (§21.11) menyelesaikan kebijakan privasi/konsent lokal sesuai ruang lingkup yang disepakati; keduanya tidak mengubah status produksi aplikasi.
 
 Tidak ada deploy, migrasi produksi, rotasi kunci, unggah toko, atau nilai `config.staging.json` yang ditampilkan/dicatat.
 
@@ -138,7 +138,7 @@ Tidak ada deploy, migrasi produksi, rotasi kunci, unggah toko, atau nilai `confi
 | Hapus data | `deletePersonalData()` menghapus preferensi, rencana, feedback, nama, dan PIN dalam satu transaksi; katalog, region, cache peta, dan consent tetap. |
 | Test case | TC-36–TC-40 `S4`. Total test case RTM 40; `flutter test --reporter compact` **88 passed, 0 failed** (83 pada verifikasi F-09). |
 | Statik dan build | `dart format` 0 file berubah; `flutter analyze` No issues found!; `git diff --check` exit 0; `flutter build apk --debug` lulus (230.812.236 byte). |
-| Batasan | Verifikasi F-10 bersifat internal/statik-otomatis; belum ada smoke runtime khusus F-10, build rilis baru, dataset nyata 8–12 destinasi, perangkat fisik menengah, atau review pembimbing. Aplikasi tetap belum production ready. |
+| Batasan | Verifikasi F-10 bersifat internal; smoke runtime khusus F-10 selesai 30 Nov (§21.12), tetapi belum ada build produksi, dataset nyata 8–12 destinasi, perangkat fisik menengah, atau review pembimbing. Aplikasi tetap belum production ready. |
 | Bukti | [`25-f10-privacy-consent.md`](25-f10-privacy-consent.md), `privacy_consent_test.dart`, `delete_personal_data_test.dart`, dan `privacy_consent_flow_test.dart`. |
 
 ## 21.12 Eksekusi lokal lanjutan — 30 Nov 2026
@@ -150,6 +150,7 @@ Tidak ada deploy, migrasi produksi, rotasi kunci, unggah toko, atau nilai `confi
 | Build | Release verifikasi dengan keystore sementara: v2 `true`, 1 signer, artefak `app-release-verify-local.apk`. Bukan artefak produksi. |
 | Deploy | Install lokal ke `emulator-5554` berhasil setelah paket lama dengan tanda tangan berbeda di-uninstall. |
 | Smoke umum | Dialog privasi muncul, 4 tab terdeteksi, 0 `FATAL EXCEPTION`/`E/flutter`. |
-| Smoke F-10 | **Nanti** tidak persisten, **Setuju** persisten, kebijakan dapat dibaca, dialog hapus muncul. Pemeriksaan pasca-hapus terhalang aplikasi lain yang merebut fokus emulator; lihat `docs/25` §25.10. |
+| Smoke F-10 | Bersih: **Nanti** tidak persisten, **Setuju** persisten, halaman kebijakan terbuka, dialog hapus muncul, consent tetap tersimpan setelah penghapusan, 0 `FATAL EXCEPTION`/`E/flutter`; lihat `docs/25` §25.10. |
+| Tata kelola | `docs/27-production-readiness-and-secrets.md` memuat 9 gate production readiness dan inventaris secret hanya berupa nama variabel, tanpa nilai. |
 | Status | Aplikasi tetap **belum production ready**. Tidak ada deploy produksi, unggahan toko, rotasi kunci, atau pengungkapan nilai rahasia. |
-| Bukti | [`26-local-execution-verification.md`](26-local-execution-verification.md), `docs/evidence/f10_runtime_smoke.txt` |
+| Bukti | [`26-local-execution-verification.md`](26-local-execution-verification.md), `docs/evidence/f10_runtime_smoke_clean.txt` |

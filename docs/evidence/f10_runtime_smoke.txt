@@ -1,4 +1,6 @@
-﻿F-10 runtime smoke — 30 Nov 2026
+﻿CATATAN: Dokumen ini adalah catatan historis (superseded) oleh docs/evidence/f10_runtime_smoke_clean.txt. Keterbatasan focus-steal dan status pasca-hapus yang tidak bersih di bawah ini sudah diatasi pada smoke bersih 30 Nov 2026 dengan menghentikan com.codelab.simulator dan menggulir halaman Profil ke bagian Privasi.
+
+F-10 runtime smoke — 30 Nov 2026
 Target: emulator-5554, APK release verifikasi lokal (docs/26)
 Paket: com.simeuluejejak.simeulue_jejak
 

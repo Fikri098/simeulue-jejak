@@ -46,12 +46,15 @@ Dokumen ini mencatat eksekusi bertahap yang diminta setelah commit proposal `e9a
 - Build release verifikasi dan install emulator berhasil dengan pembatasan yang dinyatakan di atas.
 - Masih terbuka: remote Git publik, target deploy produksi, kredensial signing produksi, review pembimbing, dataset 8–12 destinasi, perangkat fisik menengah, dan NFR-02.
 - Tidak ada nilai `config.staging.json`, password, atau isi keystore yang ditampilkan, disalin, atau didokumentasikan.
+- Kesiapan produksi dan tata kelola kredensial tercatat di [`27-production-readiness-and-secrets.md`](27-production-readiness-and-secrets.md) dengan gate PR-1–PR-9 dan inventaris secret berupa nama variabel saja.
 
 ## 26.5 Smoke runtime F-10 lanjutan
 
-Smoke runtime khusus F-10 dijalankan pada APK verifikasi yang sama di `emulator-5554`. Hasilnya: **Nanti** tidak menyimpan persetujuan, **Setuju** persisten setelah peluncuran ulang, halaman kebijakan dapat dibuka dari Profil, dan dialog konfirmasi **Hapus data pribadi?** muncul dengan tombol **Batal**/**Hapus**. `logcat` tidak menunjukkan `FATAL EXCEPTION` atau `E/flutter`.
+Smoke runtime khusus F-10 dijalankan pada RC verifikasi yang sama di `emulator-5554`. Hasil akhir: **Nanti** tidak menyimpan persetujuan, **Setuju** persisten setelah peluncuran ulang, halaman kebijakan dapat dibuka dari Profil, dialog konfirmasi **Hapus data pribadi?** muncul dengan tombol **Batal**/**Hapus**, dan status "telah disetujui" tetap ada setelah penghapusan. `logcat` tidak menunjukkan `FATAL EXCEPTION` atau `E/flutter`.
 
-Keterbatasan: aplikasi lain di emulator berulang kali merebut fokus setelah penghapusan, sehingga status Profil pasca-hapus tidak diverifikasi lewat UI dump. Untuk FC-03, bukti tetap bertumpu pada unit/widget test `S4`, bukan klaim runtime penuh. Rincian ada di `docs/25` §25.10 dan `docs/evidence/f10_runtime_smoke.txt`.
+Agar hasil bersih, paket di-reset dengan `pm clear`, `com.codelab.simulator` dihentikan sebelum setiap peluncuran, aplikasi dibuka dengan `am start -n .../MainActivity`, dan halaman Profil digulir dua kali ke bagian Privasi. Percobaan pertama yang gagal menemukan tombol karena kontrol berada di bawah guliran dipertahankan sebagai catatan proses; hasil final ada pada baris `*_RETRY`.
+
+Keterbatasan: artefak yang diuji tetap RC verifikasi dengan konfigurasi dummy, bukan build produksi. FC-03 kini didukung oleh unit/widget test `S4` dan smoke runtime ini. Rincian ada di `docs/25` §25.10 dan `docs/evidence/f10_runtime_smoke_clean.txt`; catatan lama `f10_runtime_smoke.txt` ditandai sebagai historis.
 
 ## 26.6 Release candidate verifikasi dan pipeline distribusi — 30 Nov 2026
 

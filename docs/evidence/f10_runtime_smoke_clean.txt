@@ -1,0 +1,37 @@
+﻿F-10 clean runtime smoke — 30 Nov 2026
+Target: emulator-5554, APK release verifikasi lokal (docs/26, RC a4d162d)
+Paket: com.simeuluejejak.simeulue_jejak
+Persiapan: pm clear paket; com.codelab.simulator dihentikan sebelum setiap peluncuran; aplikasi dibuka dengan am start -n .../MainActivity.
+
+CATATAN PELAKSANAAN
+Percobaan pertama tidak menemukan tombol "Lihat kebijakan privasi" dan "Hapus data pribadi" karena bagian Privasi berada di bawah guliran halaman Profil. Bagian tersebut digulir dua kali (input swipe 540 1900 540 700 600) sebelum tombol diuji. Baris percobaan pertama dipertahankan sebagai catatan proses; hasil final ada pada baris *_RETRY.
+
+HASIL FINAL
+1. first_launch_dialog: dialog Kebijakan Privasi dengan Nanti/Setuju muncul setelah pm clear.
+2. after_Nanti: dialog hilang; setelah force-stop dan peluncuran ulang dialog muncul kembali -> Nanti tidak menyimpan persetujuan.
+3. after_Setuju: dialog tidak muncul lagi pada peluncuran ulang; seluruh tab Jelajah, Rencana, Peta, Profil terdeteksi (Tab 1 of 4–Tab 4 of 4).
+4. Profil: "Kebijakan privasi versi 1.0 telah disetujui." terdeteksi setelah menggulir ke bagian Privasi.
+5. Lihat kebijakan privasi -> halaman "Kebijakan Privasi" terbuka (policy_title=True).
+6. Hapus data pribadi -> dialog konfirmasi "Hapus data pribadi?" dengan Batal/Hapus (confirm_title=True, batal=True, hapus=True); tombol Hapus ditekan.
+7. Setelah penghapusan dan peluncuran ulang: dialog tidak muncul dan status "telah disetujui" tetap ada (consent_retained=True, dialog_absent=True).
+8. logcat -d -t 400: 0 FATAL EXCEPTION, 0 E/flutter.
+
+DATA MENTAH
+STEP1 first_launch_dialog=False
+STEP2 after_Nanti dialog_absent=True
+STEP3 after_Nanti relaunch dialog_present=True
+STEP4 after_Setuju dialog_absent=True tabs=4/4
+STEP5 after_Setuju relaunch dialog_absent=True
+STEP6 profile consent=False lihat=False hapus=False (sebelum gulir)
+TAP_MISSING:Lihat kebijakan privasi (sebelum gulir)
+TAP_MISSING:Hapus data pribadi (sebelum gulir)
+STEP7_RETRY policy_title=True
+STEP8_RETRY confirm_title=True batal=True hapus=True
+STEP9_RETRY after_delete_dialog_absent=True consent_retained=True
+LOGCAT_RETRY fatal_or_flutter_error_count=0
+
+KETERBATASAN
+- Ini artefak verifikasi dengan konfigurasi dummy, bukan build produksi, bukan deploy produksi, dan bukan persetujuan pembimbing.
+- FC-03 didukung baik oleh unit/widget test S4 maupun smoke runtime ini; status aplikasi tetap belum production ready.
+
+Artefak ini menggantikan catatan keterbatasan pada f10_runtime_smoke.txt.
