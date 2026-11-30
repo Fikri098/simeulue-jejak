@@ -163,5 +163,42 @@ class ProfileRepository {
     return rows.isNotEmpty && rows.first.pinHash != null;
   }
 
+  /// Menghapus data pribadi lokal sambil mempertahankan konten publik.
+  ///
+  /// Profil sengaja tetap ada agar aplikasi tidak perlu membuat identitas baru
+  /// setiap kali data dihapus. Katalog, cache peta, dan catatan persetujuan
+  /// kebijakan tidak tersentuh.
+  Future<void> deletePersonalData(String profileId) async {
+    await _db.transaction(() async {
+      final itineraryRows = await (_db.select(
+        _db.itineraries,
+      )..where((row) => row.profileId.equals(profileId))).get();
+      final itineraryIds = itineraryRows.map((row) => row.id).toList();
+      if (itineraryIds.isNotEmpty) {
+        await (_db.delete(
+          _db.itineraryItems,
+        )..where((row) => row.itineraryId.isIn(itineraryIds))).go();
+      }
+      await (_db.delete(
+        _db.itineraries,
+      )..where((row) => row.profileId.equals(profileId))).go();
+      await (_db.delete(
+        _db.feedback,
+      )..where((row) => row.profileId.equals(profileId))).go();
+      await (_db.delete(
+        _db.preferences,
+      )..where((row) => row.profileId.equals(profileId))).go();
+      await (_db.update(
+        _db.profiles,
+      )..where((row) => row.id.equals(profileId))).write(
+        const db.ProfilesCompanion(
+          displayName: Value('Pengunjung'),
+          pinHash: Value(null),
+          pinSalt: Value(null),
+        ),
+      );
+    });
+  }
+
   String _newId() => 'profile-${DateTime.now().microsecondsSinceEpoch}';
 }

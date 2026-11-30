@@ -16,6 +16,7 @@ import 'package:simeulue_jejak/core/widgets/interactive_surface.dart';
 import 'package:simeulue_jejak/core/widgets/parallax_offset.dart';
 import 'package:simeulue_jejak/core/widgets/safe_error_view.dart';
 import 'package:simeulue_jejak/features/catalog/domain/entities/destination.dart';
+import 'package:simeulue_jejak/features/maps/presentation/map_cache_label.dart';
 import 'package:simeulue_jejak/features/maps/presentation/offline_region_bounds.dart';
 
 part 'peta_widgets.dart';

@@ -84,7 +84,7 @@ Filter dan sanitisi dilakukan sebelum penyimpanan: URL, token JWT, dan pola kunc
 ### 5.3 Catatan
 
 - `Posisi belum tersedia.` tetap muncul pada tab Peta karena emulator tidak menyediakan fix GPS pada sesi ini, bukan regresi P1.
-- Label `Cache peta: unduh region demo (maks. 5.000 tile)` masih memakai kata “demo” walaupun bounds kini berasal dari destinasi aktif (`OfflineRegionBounds`). Ini adalah temuan kosakata UI yang belum diubah dalam sesi P1.
+- Label `Cache peta: unduh region demo (maks. 5.000 tile)` pada UI dump sesi P1 masih memakai kata “demo” walaupun bounds kini berasal dari destinasi aktif (`OfflineRegionBounds`). Temuan F-07 telah dikoreksi pada 26 Nov melalui `MapCacheLabel.download(destinations)`; bukti berupa unit test di [`20-prd-srs-validation.md`](20-prd-srs-validation.md) §20.8. UI dump historis tidak ditimpa dan smoke tidak dijalankan ulang.
 - Tidak ada percobaan nyata yang sengaja memutus Supabase saat smoke; dengan demikian, perilaku retry/backoff dibuktikan lewat tes otomatis, bukan lewat logcat runtime.
 
 ## 6. File bukti
@@ -103,6 +103,6 @@ Filter dan sanitisi dilakukan sebelum penyimpanan: URL, token JWT, dan pola kunc
 
 ## 7. Kesimpulan dan sisa pekerjaan
 
-P1 stabilitas **lulus verifikasi statik, build/signature, dan smoke runtime**: 73 tes lulus pada sesi P1 (77 tes setelah P0-C), tidak ada error Flutter/FATAL pada logcat aplikasi, empat tab tetap dapat dipakai dengan TalkBack dan `font_scale=2.0`, serta tidak ada banner demo pada konfigurasi staging.
+P1 stabilitas **lulus verifikasi statik, build/signature, dan smoke runtime**: 73 tes lulus pada sesi P1 (77 tes setelah P0-C, 80 tes setelah perbaikan F-07 pada 26 Nov), tidak ada error Flutter/FATAL pada logcat aplikasi, empat tab tetap dapat dipakai dengan TalkBack dan `font_scale=2.0`, serta tidak ada banner demo pada konfigurasi staging. Angka 80 berasal dari verifikasi statik/unit test 26 Nov, bukan smoke runtime baru.
 
-Observabilitas tetap **lokal saja**; tidak ada pengiriman log ke layanan pihak ketiga. Status aplikasi **belum production ready**. P0-C (password keystore plaintext dan CI/VCS) telah diselesaikan terpisah di [`docs/19-p0c-release-security.md`](19-p0c-release-security.md). Pekerjaan yang masih terbuka: lifecycle/process-death, crash reporting eksternal bila disetujui, kebijakan privasi/konsent, kosakata UI peta, dan validasi akhir PRD/SRS dengan pembimbing. Tidak ada deploy, migrasi produksi, rotasi kunci, atau unggah toko yang dilakukan.
+Observabilitas tetap **lokal saja**; tidak ada pengiriman log ke layanan pihak ketiga. Status aplikasi **belum production ready**. P0-C (password keystore plaintext dan CI/VCS) telah diselesaikan terpisah di [`docs/19-p0c-release-security.md`](19-p0c-release-security.md). Pekerjaan yang masih terbuka: crash reporting eksternal bila disetujui (tidak ditambahkan pada F-10) dan validasi akhir PRD/SRS dengan pembimbing; kebijakan privasi/konsent lokal telah diselesaikan pada 29 Nov (`docs/25`). Verifikasi pasca-patch F-09 selesai pada 29 Nov (`docs/23` §23.9; TC-32/34/35 `S4`, TC-33 `P`). Kosakata UI peta (F-07) telah dikoreksi pada 26 Nov; label baru kemudian tercatat pada UI dump F-08 (`f08_offline_window_peta.xml`, build debug `MODE DEMO`), bukan pada smoke rilis baru. Tidak ada deploy, migrasi produksi, rotasi kunci, atau unggah toko yang dilakukan.

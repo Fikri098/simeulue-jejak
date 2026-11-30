@@ -24,13 +24,14 @@ SOURCE = ROOT / "proposal-bab1-3.md"
 OUTPUT = ROOT / "proposal-bab1-3.docx"
 FIGURE_DIR = ROOT / "figure"
 FIGURE = FIGURE_DIR / "data_flow.png"
+LOGO = ROOT.parent / "logo uin.png"
 
 TITLE = "PENGEMBANGAN APLIKASI ANDROID OFFLINE-FIRST SIMEULUE JEJAK UNTUK REKOMENDASI DESTINASI DAN PENYUSUNAN ITINERARY WISATA"
 STUDENT = "[Nama Mahasiswa]"
 NIM = "[NIM]"
 ADVISER_1 = "[Pembimbing I]"
 ADVISER_2 = "[Pembimbing II]"
-YEAR = "2026"
+MONTH_YEAR = "Oktober 2026"
 
 BOOKMARK_ID = 1000
 TABLE_CAPTIONS: list[tuple[str, str]] = []
@@ -55,6 +56,10 @@ def next_bookmark_id() -> int:
     global BOOKMARK_ID
     BOOKMARK_ID += 1
     return BOOKMARK_ID
+
+
+def appendix_bookmark(label: str) -> str:
+    return "APP_" + label.split()[1]
 
 
 def make_figure() -> None:
@@ -128,10 +133,11 @@ def make_figure() -> None:
     image.save(FIGURE)
 
 
-def set_cell_font(cell, size: int = 10.5, bold: bool = False) -> None:
+def set_cell_font(cell, size: float = 10.5, bold: bool = False,
+                  spacing: float = 1.15) -> None:
     for paragraph in cell.paragraphs:
         paragraph.paragraph_format.space_after = Pt(0)
-        paragraph.paragraph_format.line_spacing = 1.15
+        paragraph.paragraph_format.line_spacing = spacing
         for run in paragraph.runs:
             run.font.name = "Times New Roman"
             run.font.size = Pt(size)
@@ -156,6 +162,12 @@ def set_table_borders(table) -> None:
         element.set(qn("w:color"), "666666")
         borders.append(element)
     tbl_pr.append(borders)
+
+
+def apply_run_font(run, *, name: str = "Times New Roman"):
+    run.font.name = name
+    run._element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), name)
+    return run
 
 
 def add_bookmark(paragraph, name: str) -> None:
@@ -267,8 +279,9 @@ def setup_styles(doc: Document) -> None:
     references.base_style = normal
     references.paragraph_format.left_indent = Cm(1.27)
     references.paragraph_format.first_line_indent = Cm(-1.27)
-    references.paragraph_format.space_after = Pt(6)
-    references.paragraph_format.line_spacing = 1.3
+    references.paragraph_format.space_after = Pt(0)
+    references.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+    references.paragraph_format.line_spacing = 1.0
 
 
 def add_rich_text(paragraph, text: str, *, bold: bool = False, italic: bool = False) -> None:
@@ -282,6 +295,7 @@ def add_rich_text(paragraph, text: str, *, bold: bool = False, italic: bool = Fa
         elif token.startswith("*") and token.endswith("*"):
             is_italic, content = True, token[1:-1]
         run = paragraph.add_run(content)
+        apply_run_font(run)
         run.font.bold = is_bold
         run.font.italic = is_italic
 
@@ -293,11 +307,19 @@ def add_body_paragraph(doc: Document, text: str, *, style: str | None = None):
 
 
 def add_cover(doc: Document, note: str) -> None:
+    if not LOGO.is_file():
+        raise FileNotFoundError(f"Logo UIN tidak ditemukan: {LOGO}")
     section = doc.sections[0]
     configure_section(section, WD_SECTION_START.NEW_PAGE)
     section.footer.is_linked_to_previous = False
-    for _ in range(4):
+    for _ in range(3):
         doc.add_paragraph()
+
+    logo = doc.add_paragraph()
+    logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    logo.paragraph_format.line_spacing = 1.0
+    logo.paragraph_format.space_after = Pt(0)
+    logo.add_run().add_picture(str(LOGO), height=Cm(2.6))
 
     bar = doc.add_table(rows=1, cols=1)
     bar.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -323,13 +345,14 @@ def add_cover(doc: Document, note: str) -> None:
         ("Mahasiswa Fakultas Sains dan Teknologi", 12, False, 36),
         ("Program Studi Teknologi Informasi", 12, False, 0),
         ("Universitas Islam Negeri Ar-Raniry Banda Aceh", 12, False, 0),
-        (YEAR, 12, False, 0),
+        (MONTH_YEAR, 12, False, 0),
     ]:
         item = doc.add_paragraph()
         item.alignment = WD_ALIGN_PARAGRAPH.CENTER
         item.paragraph_format.line_spacing = 1.0
         item.paragraph_format.space_before = Pt(before)
         run = item.add_run(text)
+        apply_run_font(run)
         run.font.size = Pt(size)
         run.font.bold = bold
 
@@ -365,7 +388,7 @@ def add_title_page(doc: Document, note: str) -> None:
         "Mahasiswa Fakultas Sains dan Teknologi",
         "Program Studi Teknologi Informasi",
         "Universitas Islam Negeri Ar-Raniry Banda Aceh",
-        YEAR,
+        f"{MONTH_YEAR} / [Tahun Hijriah]",
     ):
         add_centered(doc, text, before=18 if "Mahasiswa" in text else 0, after=6)
     if note:
@@ -477,33 +500,34 @@ def add_toc_page(doc: Document) -> None:
     add_centered(doc, "DAFTAR ISI", bold=True, before=12, after=24)
     heading = doc.add_paragraph()
     heading.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    heading.add_run("Halaman").italic = True
+    apply_run_font(heading.add_run("Halaman")).italic = True
     paragraph = doc.add_paragraph()
     add_field(paragraph, ' TOC \\o "1-2" \\h \\z \\u ', "Daftar isi diperbarui saat berkas dibuka.")
 
 
 def add_list_page(doc: Document, title: str, entries: list[tuple[str, str]],
-                  bookmarked: bool = True) -> None:
+                  bookmarked: bool = True, *, page_break: bool = True) -> None:
     if not entries:
         return
-    doc.add_page_break()
-    add_centered(doc, title, bold=True, before=12, after=24)
+    if page_break:
+        doc.add_page_break()
+    add_centered(doc, title, bold=True, before=12 if page_break else 18, after=24)
     heading = doc.add_paragraph()
     heading.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    heading.add_run("Halaman").italic = True
+    apply_run_font(heading.add_run("Halaman")).italic = True
     for label, bookmark in entries:
         paragraph = doc.add_paragraph()
         paragraph.paragraph_format.space_after = Pt(12)
         paragraph.paragraph_format.line_spacing = 1.0
-        paragraph.add_run(label)
-        paragraph.add_run("\t")
+        apply_run_font(paragraph.add_run(label))
+        apply_run_font(paragraph.add_run("\t"))
         if bookmarked:
             add_field(paragraph, f" PAGEREF {bookmark} \\h ")
         else:
-            paragraph.add_run("—")
+            apply_run_font(paragraph.add_run("—"))
 
 
-def add_abbreviation_page(doc: Document) -> None:
+def add_abbreviation_page(doc: Document, source_text: str) -> None:
     doc.add_page_break()
     add_centered(doc, "DAFTAR SINGKATAN DAN LAMBANG", bold=True, before=12, after=24)
     table = doc.add_table(rows=1, cols=3)
@@ -514,14 +538,9 @@ def add_abbreviation_page(doc: Document) -> None:
         cell.text = text
         set_cell_font(cell, 10.5, bold=True)
     set_repeat_table_header(table.rows[0])
-    all_text = "\n".join(p.text for p in doc.paragraphs)
-    for table_item in doc.tables:
-        for row in table_item.rows:
-            for cell in row.cells:
-                all_text += "\n" + cell.text
     used = []
     for abbr, meaning in ABBREVIATIONS:
-        if re.search(rf"\b{re.escape(abbr)}\b", all_text):
+        if re.search(rf"\b{re.escape(abbr)}\b", source_text):
             used.append((abbr, meaning))
     for abbr, meaning in used:
         cells = table.add_row().cells
@@ -547,19 +566,6 @@ def mark_abbreviation(doc: Document, abbr: str, bookmark: str,
             continue
         if not pattern.search(paragraph.text):
             continue
-        match = pattern.search(paragraph.text)
-        assert match is not None
-        prefix, token, suffix = (
-            paragraph.text[:match.start()],
-            paragraph.text[match.start():match.end()],
-            paragraph.text[match.end():],
-        )
-        for run in list(paragraph.runs):
-            run._element.getparent().remove(run._element)
-        for content, is_bold in ((prefix, False), (token, True), (suffix, False)):
-            if content:
-                run = paragraph.add_run(content)
-                run.font.bold = is_bold
         add_bookmark(paragraph, bookmark)
         return
     for table in doc.tables[3:]:
@@ -577,6 +583,7 @@ def parse_markdown(text: str) -> tuple[list[tuple], str, str]:
     blocks: list[tuple] = []
     index = 0
     seen_section = False
+    skip_appendix_list = False
     while index < len(lines):
         raw = lines[index]
         line = raw.strip()
@@ -598,13 +605,19 @@ def parse_markdown(text: str) -> tuple[list[tuple], str, str]:
             continue
         if line.startswith("## "):
             heading = line[3:].strip()
+            skip_appendix_list = heading == "DAFTAR LAMPIRAN"
             if heading in {"BAB I. PENDAHULUAN", "BAB II. TINJAUAN PUSTAKA",
-                           "BAB III. METODE PENGEMBANGAN PRODUK TI", "DAFTAR PUSTAKA"}:
+                           "BAB III. METODE PENGEMBANGAN PRODUK", "BAB IV. JADWAL KEGIATAN",
+                           "BAB V. KELEBIHAN DAN KEKURANGAN PRODUK",
+                           "DAFTAR PUSTAKA", "LAMPIRAN"}:
                 blocks.append(("chapter", heading))
             elif heading == "Uraian Singkat Produk":
                 blocks.append(("front-heading", heading))
             else:
                 blocks.append(("skip-heading", heading))
+            index += 1
+            continue
+        if skip_appendix_list:
             index += 1
             continue
         if line.startswith("#### "):
@@ -670,9 +683,11 @@ def render_blocks(doc: Document, blocks: list[tuple], *, reference_mode: bool = 
             add_centered(doc, block[1].upper(), bold=True, before=12, after=18)
         elif kind == "chapter":
             paragraph = doc.add_paragraph(style="Heading 1")
-            paragraph.add_run(block[1])
+            apply_run_font(paragraph.add_run(block[1]))
         elif kind == "heading2":
-            doc.add_paragraph(block[1], style="Heading 2")
+            paragraph = doc.add_paragraph(block[1], style="Heading 2")
+            if re.match(r"^Lampiran \d+\b", block[1]):
+                add_bookmark(paragraph, appendix_bookmark(block[1]))
         elif kind == "heading3":
             doc.add_paragraph(block[1], style="Heading 3")
         elif kind == "paragraph":
@@ -715,13 +730,19 @@ def render_blocks(doc: Document, blocks: list[tuple], *, reference_mode: bool = 
             table = doc.add_table(rows=len(rows), cols=len(rows[0]))
             table.alignment = WD_TABLE_ALIGNMENT.CENTER
             table.style = "Table Grid"
+            wide = len(rows[0]) >= 7
             for row_index, values in enumerate(rows):
                 for col_index, value in enumerate(values):
                     cell = table.cell(row_index, col_index)
                     cell.text = ""
                     paragraph = cell.paragraphs[0]
                     add_rich_text(paragraph, value)
-                    set_cell_font(cell, 10, bold=row_index == 0)
+                    set_cell_font(
+                        cell,
+                        9 if wide else 10,
+                        bold=row_index == 0,
+                        spacing=1.0 if wide else 1.15,
+                    )
             set_repeat_table_header(table.rows[0])
             set_table_borders(table)
 
@@ -744,11 +765,28 @@ def main() -> None:
 
     TABLE_CAPTIONS.clear()
     FIGURE_CAPTIONS.clear()
+    ABBREVIATION_BOOKMARKS.clear()
     for block in blocks:
         if block[0] == "table-caption":
             TABLE_CAPTIONS.append((block[1], block[2]))
         elif block[0] == "figure-caption":
             FIGURE_CAPTIONS.append((block[1], block[2]))
+
+    appendix_entries = [
+        (block[1], appendix_bookmark(block[1]))
+        for block in blocks
+        if block[0] == "heading2" and re.match(r"^Lampiran \d+\b", block[1])
+    ]
+    listed_match = re.search(
+        r"^## DAFTAR LAMPIRAN\s*$(.*?)^## BAB I\.", source_text, re.M | re.S
+    )
+    listed_appendices = [
+        line.strip()
+        for line in (listed_match.group(1) if listed_match else "").splitlines()
+        if line.strip() and line.strip() != "---"
+    ]
+    if listed_appendices != [label for label, _ in appendix_entries]:
+        raise ValueError("DAFTAR LAMPIRAN tidak cocok dengan judul lampiran")
 
     doc = Document()
     setup_styles(doc)
@@ -787,12 +825,18 @@ def main() -> None:
     render_blocks(doc, front_blocks)
     add_toc_page(doc)
     add_list_page(doc, "DAFTAR TABEL", TABLE_CAPTIONS)
-    add_list_page(doc, "DAFTAR GAMBAR", FIGURE_CAPTIONS)
-    add_abbreviation_page(doc)
+    add_list_page(doc, "DAFTAR GAMBAR", FIGURE_CAPTIONS, page_break=False)
+    add_abbreviation_page(doc, source_text)
+    add_list_page(doc, "DAFTAR LAMPIRAN", appendix_entries, page_break=False)
 
     for index, (name, chapter_blocks) in enumerate(chapters):
-        section = doc.add_section(WD_SECTION_START.ODD_PAGE)
-        configure_section(section, WD_SECTION_START.ODD_PAGE)
+        start_type = (
+            WD_SECTION_START.NEW_PAGE
+            if name in {"BAB I. PENDAHULUAN", "DAFTAR PUSTAKA", "LAMPIRAN"}
+            else WD_SECTION_START.ODD_PAGE
+        )
+        section = doc.add_section(start_type)
+        configure_section(section, start_type)
         if index == 0:
             add_footer(section, roman=False, restart=1)
         else:

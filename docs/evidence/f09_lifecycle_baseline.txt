@@ -1,0 +1,64 @@
+F-09 — Bukti baseline lifecycle (27 Nov 2026)
+Perangkat : emulator-5554 / Pixel_7 / Android 17 (API 37), 1080x2400
+Artefak   : build/app/outputs/flutter-apk/app-debug.apk
+            MODE DEMO — bukan data nyata; build debug.
+Tujuan    : mengamati perilaku saat ini, BUKAN membuktikan perbaikan.
+            Tidak ada perubahan kode produksi atau file test/.
+
+TC-32 — Tab setelah process death
+---------------------------------
+Langkah:
+  am force-stop com.simeuluejejak.simeulue_jejak
+  logcat -c
+  am start -n com.simeuluejejak.simeulue_jejak/.MainActivity
+  tunggu UI, input tap 675 2253 (tab "Peta")
+  uiautomator dump /sdcard/f09_tc32_before.xml
+  input keyevent 3 (HOME)
+  am kill com.simeuluejejak.simeulue_jejak
+  am start -n com.simeuluejejak.simeulue_jejak/.MainActivity
+  tunggu Flutter UI selesai dirender
+  uiautomator dump /sdcard/f09_tc32_after.xml
+
+Hasil:
+  pid sebelum kill      = 10008
+  pid setelah am kill   = (kosong; proses benar-benar mati)
+  pid setelah relaunch  = 10393
+  dump sebelum kill     = node "Peta&#10;Tab 3 of 4" selected="true"
+  dump setelah relaunch = node "Jelajah&#10;Tab 1 of 4" selected="true"
+                          node "Peta&#10;Tab 3 of 4" selected="false"
+  logcat setelah launch ulang: E/flutter = 0, FATAL EXCEPTION = 0
+
+Interpretasi: TC-32 GAGAL pada baseline. Tab tidak dipulihkan setelah
+process death dan kembali ke indeks 0. Ini mengonfirmasi analisis statis
+bahwa _index di lib/app/app.dart hanya berada di memori.
+
+TC-33 — Perubahan konfigurasi (orientasi)
+-----------------------------------------
+Langkah:
+  input tap 405 2253 (tab "Rencana")
+  settings put system accelerometer_rotation 0
+  settings put system user_rotation 1
+  uiautomator dump /sdcard/f09_tc33_rotated.xml
+  settings put system user_rotation 0
+  settings put system accelerometer_rotation 1
+
+Hasil:
+  dump landscape (bounds navigasi [600,849]-[1800,1017]):
+    node "Rencana&#10;Tab 2 of 4" selected="true"
+    node "Jelajah&#10;Tab 1 of 4" selected="false"
+  Orientation sistem dikembalikan ke 0 / auto sebelum sesi ditutup.
+
+Interpretasi: TC-33 baru terverifikasi untuk tab terpilih. Parameter draft
+Rencana tidak diubah atau diuji, sehingga status keseluruhan TC-33 tetap
+parsial, bukan lulus penuh.
+
+Bukan cakupan:
+  - TC-34 (PIN tidak dipulihkan) belum dijalankan.
+  - TC-35 (loadLatest dari UI) belum dapat dijalankan karena jalur UI belum ada.
+  - Tidak ada flutter test/analyze/format; dart.exe diblokir Application Control.
+  - Tidak ada build, deploy, commit, atau perubahan config.staging.json.
+
+File bukti:
+  docs/evidence/f09_tc32_before.xml
+  docs/evidence/f09_tc32_after.xml
+  docs/evidence/f09_tc33_rotated.xml

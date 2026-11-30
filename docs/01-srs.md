@@ -1,7 +1,7 @@
 # 1. Software Requirement Specification — Simeulue Jejak
 
-Versi: 0.2 — validasi internal 25 November 2026  
-Tanggal awal: 18 November 2026  
+Versi: 0.3 — validasi internal 25–27 November 2026<br>
+Tanggal awal: 18 November 2026<br>
 Status: Kontrak MVP internal telah diverifikasi terhadap implementasi dan bukti uji; finalisasi akademik masih menunggu review pembimbing. Rincian: [`20-prd-srs-validation.md`](20-prd-srs-validation.md).
 
 ## 1.1 Konteks
@@ -81,14 +81,15 @@ Kabupaten Simeulue, Aceh, memiliki potensi destinasi alam dan budaya, tetapi inf
 
 Pembayaran, tiket, chat, notifikasi push, pelacakan lokasi rombongan, autentikasi server, rekomendasi kolaboratif, dan navigasi belokan-demi-belokan.
 
-## 1.11 Hasil validasi internal (25 Nov 2026)
+## 1.11 Hasil validasi internal (25–29 Nov 2026)
 
 | Kelompok | Hasil |
 |---|---|
 | FR-01–FR-05, FR-09, FR-10 | Terimplementasi dan lulus tes otomatis; rincian di [`10-rtm.md`](10-rtm.md) dan [`20-prd-srs-validation.md`](20-prd-srs-validation.md). |
-| FR-06, FR-07, FR-08 | Terimplementasi; sync runtime dan UI terverifikasi. Uji offline penuh/cold start masih terbuka. |
-| NFR-01, NFR-02 | Target tertulis tetap berlaku; pengukuran cold start dan offline penuh belum dicatat sebagai bukti formal. |
+| FR-06, FR-07, FR-08 | Terimplementasi; sync runtime dan UI terverifikasi. Render offline build debug `MODE DEMO` dan `TotalTime` cold start artefak rilis 25 Nov tercatat di [`22-f08-performance-offline-evidence.md`](22-f08-performance-offline-evidence.md); cakupan rilis/dataset nyata masih terbuka. |
+| NFR-01, NFR-02 | Target tertulis tetap berlaku; cold start rilis 9/10 percobaan < 3 s (median 1738 ms, outlier 4411 ms ⇒ `P`); render offline dataset nyata dan perangkat fisik menengah belum berbukti. |
 | NFR-03–NFR-06 | Cache dibatasi 5.000 tile dan dapat direset; domain murni/audit secret/evaluasi terdocument. |
+| Lifecycle/process death | Belum menjadi requirement eksplisit. Analisis, baseline runtime, patch, dan verifikasi TC-32–TC-35 tercatat di [`23-f09-lifecycle-state-restoration.md`](23-f09-lifecycle-state-restoration.md) §23.9. Baseline menunjukkan tab tidak dipulihkan; pasca-patch 29 Nov tab dipulihkan (`S4`), rencana tersimpan dimuat (`S4`), PIN tetap terkunci (`S4`), dan TC-33 tetap `P` karena draft tidak dipulihkan. |
 | Koreksi dokumen | FR-10 diselaraskan dengan BR-10 (feedback tidak dikirim ke server pada MVP). |
 
 Status dokumen **siap untuk review pembimbing**, bukan klaim persetujuan final dari pembimbing.

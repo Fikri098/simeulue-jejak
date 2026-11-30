@@ -58,10 +58,10 @@ CI memakai define dummy (`https://example.invalid` / `dummy-anon-key`) hanya unt
 |---|---|
 | `dart format --output=none --set-exit-if-changed lib test` | 0 file berubah |
 | `flutter analyze` | No issues found! |
-| `flutter test --reporter compact` | **77 passed, 0 failed** (73 sebelumnya + 4 tes P0-C) |
+| `flutter test --reporter compact` | **77 passed, 0 failed** pada sesi P0-C (73 sebelumnya + 4 tes P0-C); **80 passed, 0 failed** pada 26 Nov setelah 3 tes F-07 |
 | Build release memakai env var (nilai diambil dari `key.properties` lama dalam satu proses, tidak dicetak) | Lulus; `app-release-p0c-env-verify.apk` **71.725.565 byte** |
 | `apksigner verify -v` pada artefak env | `Verifies`, v2 scheme `true`, 1 signer |
-| Audit secret otomatis | Lulus bersama 77 tes; tidak ada password plaintext yang terdeteksi di file teks repo |
+| Audit secret otomatis | Lulus bersama 77 tes P0-C (80 tes pada 26 Nov); tidak ada password plaintext yang terdeteksi di file teks repo |
 | Guard rilis | `build.gradle.kts` melempar `GradleException` bila release diminta tanpa file/env signing; tidak ada fallback `signingConfigs.debug` |
 
 Peringatan Gradle `objectbox_flutter_libs` memakai KGP tetap non-fatal dan sudah tercatat di `docs/16`.
@@ -72,4 +72,4 @@ Repository Git diinisialisasi di root proyek. `.gitignore` sudah menutup `androi
 
 ## 6. Kesimpulan dan sisa pekerjaan
 
-P0-C selesai: password keystore tidak lagi tersimpan plaintext, release build tetap terverifikasi memakai environment variable, dan CI dasar tersedia tanpa langkah deploy. Status aplikasi **belum production ready**. Pekerjaan yang masih terbuka: lifecycle/process-death, crash reporting eksternal bila disetujui, kebijakan privasi/konsent, kosakata UI peta, serta validasi akhir PRD/SRS dengan pembimbing.
+P0-C selesai: password keystore tidak lagi tersimpan plaintext, release build tetap terverifikasi memakai environment variable, dan CI dasar tersedia tanpa langkah deploy. Status aplikasi **belum production ready**. Pekerjaan yang masih terbuka: crash reporting eksternal bila disetujui (tidak ditambahkan pada F-10) serta validasi akhir PRD/SRS dengan pembimbing; kebijakan privasi/konsent lokal telah diselesaikan pada 29 Nov (`docs/25`). Verifikasi pasca-patch F-09 selesai pada 29 Nov (`docs/23` §23.9; TC-32/34/35 `S4`, TC-33 `P`). Kosakata UI peta (F-07) telah dikoreksi pada 26 Nov lewat unit test; label baru kemudian tercatat pada UI dump F-08 (`f08_offline_window_peta.xml`, build debug `MODE DEMO`), bukan pada build rilis baru.

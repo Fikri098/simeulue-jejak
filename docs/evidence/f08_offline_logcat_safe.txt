@@ -1,0 +1,46 @@
+F-08 — Uji render peta tanpa jaringan (26 Nov 2026)
+Perangkat : emulator-5554 / Pixel_7 / Android 17 (API 37)
+Artefak   : build/app/outputs/flutter-apk/app-debug.apk
+            MODE DEMO — bukan data nyata; 10 destinasi sintetis.
+            Build debug dipakai karena env signing release tidak tersedia;
+            ini BUKAN bukti performa rilis.
+
+Kondisi jaringan sebelum peluncuran ulang:
+  settings get global airplane_mode_on = 1
+  svc wifi disable; svc data disable
+  dumpsys connectivity -> "Active default network: none"
+  ping -c 1 -W 2 8.8.8.8 -> "connect: Network is unreachable"
+
+Langkah:
+  am force-stop com.simeuluejejak.simeulue_jejak
+  logcat -c
+  input keyevent 224 (bangunkan layar)
+  am start -n com.simeuluejejak.simeulue_jejak/.MainActivity
+  tunggu UI, tap tab "Peta" (540,2169)-(810,2337)
+  uiautomator dump /sdcard/f08_offline_peta.xml
+  screencap -p /sdcard/f08_offline_peta.png
+
+Hasil UI dump (docs/evidence/f08_offline_window_peta.xml):
+  "Peta\nTab 3 of 4"                                  hadir
+  "Waypoint tujuan\nTitik Demo 01 - Pantai Sintetis"  hadir
+  "Cache peta: unduh region 10 destinasi aktif (maks. 5.000 tile)" hadir
+  banner "MODE DEMO — bukan data nyata..."           hadir
+
+Cache tile setelah uji:
+  app_flutter/fmtc/data.mdb  = 262144 byte
+  app_flutter/fmtc/lock.mdb  = 8192 byte
+  du -sh app_flutter/fmtc    = 276K
+
+Logcat setelah logcat -c (331.869 byte):
+  E/flutter                    = 0
+  FATAL EXCEPTION              = 0
+  "Unduhan peta gagal"/"Cache peta gagal" = 0
+  ActivityTaskManager: Displayed/Fully drawn .MainActivity for user 0: +2s811ms
+
+Analisis screenshot (1080x2400, 167.132 byte), wilayah peta (45,260)-(1035,1255):
+  745 warna unik; warna dominan (170,211,223) 895.334 piksel (warna tile air OSM);
+  stddev RGB 34.8/35.5/34.3; kepadatan tepi 0,0042.
+  Ini konsisten dengan tile peta yang tergambar, bukan latar polos.
+
+Batasan: data demo sintetis (koordinat 0.010, 0.020), build debug, dan emulator.
+Belum diverifikasi dengan dataset nyata 8-12 destinasi atau perangkat menengah.

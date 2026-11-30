@@ -1,7 +1,7 @@
 # 15. Pemetaan Rencana 224 Langkah → Status Implementasi
 
-Versi: 0.1 — 18 November 2026  
-Tujuan: menyelaraskan rencana kerja generik **"Smart Trip"** (224 item) dengan scope yang disepakati untuk **Simeulue Jejak**, tanpa klaim status tanpa bukti.  
+Versi: 0.1 — 18 November 2026<br>
+Tujuan: menyelaraskan rencana kerja generik **"Smart Trip"** (224 item) dengan scope yang disepakati untuk **Simeulue Jejak**, tanpa klaim status tanpa bukti.<br>
 Status akan diperbarui setelah Fase 2 (implementasi Android) dan Fase 3 (pengujian).
 
 ## 15.1 Keputusan rekonsiliasi
@@ -26,7 +26,7 @@ Status akan diperbarui setelah Fase 2 (implementasi Android) dan Fase 3 (penguji
 
 Bukti Fase 3–7 (24 Nov 2026): `flutter --version` → Flutter 3.50.0/Dart 3.14.0; `dart format --output=none --set-exit-if-changed lib test` → 0 file berubah; `flutter analyze` → No issues found!; `flutter test` → **52 passed, 0 failed** (49 sebelumnya + 3 tes migrasi Drift); `flutter build apk --release` → `build/app/outputs/flutter-apk/app-release.apk` **71.725.477 byte**; `apksigner verify -v --print-certs` → v2 scheme true, 1 signer, SHA-256 `364969eb...`, CN=rahmadfikri. Fail-fast signing dan override ObjectBox repo-side diuji. Smoke final lulus di emulator-5556 (`Pixel_10_Pro_XL`, Android release 17) dengan TalkBack ON + `font_scale=2.0`: 4 tab terdeteksi, 0 error logcat aplikasi, screenshot `docs/evidence/fase7_final_*.png`.
 
-Bukti terbaru (25 Nov 2026, P0-A/P1/P0-C): format 0 file berubah; analyze No issues found!; **77 passed, 0 failed**; build define dummy **71.725.565 byte** dengan v2/1 signer; smoke staging `Pixel_7` 4 tab, TalkBack ON + `font_scale=2.0`, tanpa banner demo, 0 `E/flutter`/`FATAL EXCEPTION`; password keystore plaintext dihapus dan CI memakai repository secret. Validasi internal PRD/SRS selesai; lihat [`20-prd-srs-validation.md`](20-prd-srs-validation.md). Angka 52 di bawah adalah catatan historis Fase 7.
+Bukti terbaru: format 0 file berubah dan analyze No issues found! (dijalankan ulang 26 Nov); **80 passed, 0 failed** pada 26 Nov setelah perbaikan F-07 (77 pada 25 Nov, P0-A/P1/P0-C); build define dummy **71.725.565 byte** dengan v2/1 signer dan smoke staging `Pixel_7` 4 tab, TalkBack ON + `font_scale=2.0`, tanpa banner demo, 0 `E/flutter`/`FATAL EXCEPTION` (bukti 25 Nov, tidak diulang setelah F-07); password keystore plaintext dihapus dan CI memakai repository secret. Validasi internal PRD/SRS selesai dan diperbarui untuk F-07; lihat [`20-prd-srs-validation.md`](20-prd-srs-validation.md). Angka 52 di bawah adalah catatan historis Fase 7.
 
 ## 15.3 A. Requirement Engineering (1–16)
 
@@ -243,8 +243,8 @@ Semua item pada seksi ini berstatus `D` (ditunda fase 2): tidak ada proyek web u
 | No | Item | Status | Bukti / keterangan |
 |---:|---|---|---|
 | 179 | Software Test Plan | `S2` | `07-testing-plan.md` |
-| 180 | Test Case | `S4` | `10-rtm.md` §10.3 (TC-01–TC-31); TC-21 guard efek, TC-25 migrasi, TC-26 signing, TC-27–29 P1/P0-C, TC-30 guard rilis/bounds, TC-31 validasi dokumen |
-| 181 | Unit Testing | `S4` | `flutter test` → **77 passed, 0 failed** (52 pada Fase 7) |
+| 180 | Test Case | `S4` untuk TC-01–TC-31 pada cakupan yang diuji; TC-32 `S4`, TC-33 `P`, TC-34 `S4`, TC-35 `S4`, TC-36–TC-40 `S4` | `10-rtm.md` §10.3 berisi **TC-01–TC-40**; TC-32 baseline gagal (tab kembali ke `Jelajah`), tetapi verifikasi 29 Nov menunjukkan tab `Peta` tetap terpilih; TC-33 tetap parsial karena draft tidak dipulihkan; TC-36–TC-40 dari F-10 |
+| 181 | Unit Testing | `S4` | `flutter test` → **88 passed, 0 failed** pada 29 Nov setelah F-10 (83 pada verifikasi F-09, 80 pada 26 Nov, 77 pada 25 Nov; 52 pada Fase 7) |
 | 182 | Integration Testing | `S4` | Auto-sync Supabase → Drift → UI terverifikasi di emulator-5554 (23 Nov 2026) |
 | 183 | API Testing | `S4` | REST/RLS staging: anon GET 200, anon POST 401 `42501` |
 | 184 | System Testing | `S4` | 4 tab dirender tanpa crash; build release + signature lulus |
@@ -253,13 +253,13 @@ Semua item pada seksi ini berstatus `D` (ditunda fase 2): tidak ada proyek web u
 | 187 | Responsive Testing | `D` | Fokus potret Android; web ditunda |
 | 188 | Compatibility Testing | `S3` | Emulator `Pixel_10_Pro_XL` Android release 17 tersedia & dipakai smoke final; perangkat fisik belum diuji |
 | 189 | Security Testing | `S4` | `secret_audit_test.dart`; `release_signing_env_test.dart`; RLS write ditolak; env signing terverifikasi; password keystore plaintext dihapus; fail-fast signing diuji |
-| 190 | Performance Testing | `S3` | Benchmark 50 destinasi lulus; cold start perangkat belum terukur |
+| 190 | Performance Testing | `P` | Benchmark 50 destinasi lulus; cold start rilis 10x: 9/10 < 3 s, median 1738 ms, outlier 4411 ms (F-08); perangkat fisik menengah belum terukur |
 | 191 | Database Testing | `S4` | Drift source of truth, seed Supabase, sync end-to-end; `migration_test.dart` 3 tes lulus |
 | 192 | User Acceptance Testing | `S1` | Rencana di `08-evaluation-plan.md`; menunggu catatan revisi pembimbing |
-| 193 | Bug Tracking | `P` | Template di `07-testing-plan.md` §7.6 |
-| 194 | Bug Fixing | `S4` | Perbaikan sync/seed, aksesibilitas, golden, dan guard efek terverifikasi |
-| 195 | Regression Testing | `S4` | **77 passed, 0 failed** setelah P0-A/P1/P0-C dan validasi dokumen; 52 passed pada Fase 7 |
-| 196 | Final quality validation | `P` | Otomatis, runtime 4 tab, release build & signature lulus; validasi internal PRD/SRS selesai (`20-prd-srs-validation.md`), review pembimbing menyusul |
+| 193 | Bug Tracking | `P` | Template di `07-testing-plan.md` §7.6; F-07/F-08 ditutup/terbatas, F-09 dan F-10 ditutup untuk ruang lingkup yang disepakati pada 29 Nov (TC-33 tetap `P`; F-10 belum di-smoke runtime khusus) |
+| 194 | Bug Fixing | `S4` | Perbaikan sync/seed, aksesibilitas, golden, guard efek, F-07 (label unduhan peta), F-09 (restorasi tab + rencana tersimpan), dan F-10 (privasi/consent + hapus data pribadi) terverifikasi |
+| 195 | Regression Testing | `S4` | **88 passed, 0 failed** pada 29 Nov setelah F-10 (83 setelah F-09); 80 pada 26 Nov setelah P0-A/P1/P0-C, validasi dokumen, dan F-07; 77 pada 25 Nov; 52 pada Fase 7 |
+| 196 | Final quality validation | `P` | Otomatis, runtime 4 tab, release build & signature lulus; validasi internal PRD/SRS selesai (`20-prd-srs-validation.md`), F-08 sebagian terverifikasi, F-09 dan F-10 terverifikasi internal, review pembimbing menyusul |
 
 ## 15.15 M. Deployment & Release (197–212)
 
@@ -302,9 +302,9 @@ Semua item pada seksi ini berstatus `D` (ditunda fase 2): tidak ada proyek web u
 ## 15.17 Ringkasan
 
 - Artefak dokumentasi A–F sebagian besar berstatus `S2` (sudah diimplementasikan sebagai dokumen, belum divalidasi formal).
-- Implementasi Android mencakup domain, database Drift, UI 4 tab, service sync, peta/GPS, dan mekanisme rilis; sebagian besar item berada di `S4` dengan bukti pengujian.
+- Implementasi Android mencakup domain, database Drift, UI 4 tab, service sync, peta/GPS, privasi/consent lokal, dan mekanisme rilis; sebagian besar item berada di `S4` dengan bukti pengujian. F-09 dan F-10 ditutup untuk ruang lingkup yang disepakati, tetapi NFR-02 dan bukti dataset nyata tetap `P`/`S1`.
 - Status `S5` tidak dipakai karena tidak ada deploy produksi atau store submission tanpa persetujuan eksplisit.
 - Item web/admin/iOS/store sengaja `D` dan tidak dihapus dari roadmap.
 - Verifikasi cakupan numerik 18 November 2026: `Unique=224`, `Missing=none`. Jumlah baris tabel 199 karena item 121–146 sengaja dirangkum dalam satu baris.
 
-Pembaruan tabel ini dilakukan setelah Fase 3–7 dengan menyalin hasil perintah dari `07-testing-plan.md` §7.9.
+Pembaruan tabel ini dilakukan setelah Fase 3–7 dan dipanjut untuk F-07–F-10 dengan menyalin hasil perintah dari `07-testing-plan.md` §7.5–§7.9.

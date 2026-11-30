@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:simeulue_jejak/app/providers.dart';
 import 'package:simeulue_jejak/core/geo/lat_lng.dart';
 import 'package:simeulue_jejak/core/observability/app_logger.dart';
+import 'package:simeulue_jejak/core/privacy/privacy_policy.dart';
 import 'package:simeulue_jejak/core/theme/app_theme.dart';
 import 'package:simeulue_jejak/core/theme/tokens/app_tokens.dart';
 import 'package:simeulue_jejak/core/widgets/effects_scope.dart';
@@ -12,6 +13,7 @@ import 'package:simeulue_jejak/core/widgets/parallax_offset.dart';
 import 'package:simeulue_jejak/core/widgets/section_card.dart';
 import 'package:simeulue_jejak/features/catalog/domain/entities/destination.dart';
 import 'package:simeulue_jejak/features/profile/domain/entities/user_preferences.dart';
+import 'package:simeulue_jejak/features/profile/presentation/screens/privacy_policy_screen.dart';
 
 part 'profil_widgets.dart';
 
@@ -43,6 +45,8 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
   double _fontScale = 1.0;
   bool _initialized = false;
   String? _syncMessage;
+  String? _privacyMessage;
+  bool _deleting = false;
 
   @override
   void initState() {
@@ -65,6 +69,7 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
     final profileState = ref.watch(profileProvider);
     final preferencesState = ref.watch(preferencesProvider);
     final startupIssues = ref.watch(startupIssuesProvider);
+    final consentState = ref.watch(privacyConsentProvider);
     final online = ref.watch(connectivityProvider).value ?? false;
     final profile = profileState.profile;
     final snapshot = preferencesState.snapshot;
@@ -414,6 +419,80 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
+                // Privasi
+                SectionCard(
+                  title: 'Privasi',
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        consentState.isCurrentAccepted
+                            ? 'Kebijakan privasi versi ${consentState.acceptedVersion} telah disetujui.'
+                            : 'Kebijakan privasi belum disetujui pada perangkat ini.',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.inkMuted,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      Wrap(
+                        spacing: AppSpacing.sm,
+                        runSpacing: AppSpacing.xs,
+                        children: [
+                          TextButton.icon(
+                            onPressed: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const PrivacyPolicyScreen(),
+                              ),
+                            ),
+                            icon: const Icon(
+                              Icons.description_outlined,
+                              size: 18,
+                            ),
+                            label: const Text('Lihat kebijakan privasi'),
+                          ),
+                          if (!consentState.isCurrentAccepted)
+                            FilledButton(
+                              onPressed: () => _acceptPrivacy(context),
+                              child: const Text('Setujui kebijakan'),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      OutlinedButton.icon(
+                        onPressed: _deleting
+                            ? null
+                            : () => _confirmDeleteData(context),
+                        icon: const Icon(Icons.delete_outline, size: 18),
+                        label: Text(
+                          _deleting ? 'Menghapus…' : 'Hapus data pribadi',
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      const Text(
+                        'Menghapus preferensi, rencana, laporan usang, nama '
+                        'tampilan, dan PIN. Katalog publik serta cache peta '
+                        'tetap tersimpan.',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppColors.inkMuted,
+                          height: 1.4,
+                        ),
+                      ),
+                      if (_privacyMessage != null) ...[
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          _privacyMessage!,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.coastalGreenInk,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
                 // Atribusi
                 const SectionCard(
                   title: 'Atribusi & lisensi',
@@ -551,6 +630,62 @@ class _ProfilScreenState extends ConsumerState<ProfilScreen> {
           ),
         ),
       );
+    }
+  }
+
+  Future<void> _acceptPrivacy(BuildContext context) async {
+    await ref.read(privacyConsentProvider.notifier).accept();
+    if (!context.mounted) return;
+    setState(
+      () => _privacyMessage =
+          'Kebijakan privasi versi $privacyPolicyVersion disetujui.',
+    );
+  }
+
+  Future<void> _confirmDeleteData(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Hapus data pribadi?'),
+        content: const Text(
+          'Preferensi, rencana, laporan usang, nama tampilan, dan PIN akan '
+          'dihapus atau dikembalikan ke nilai awal. Katalog dan cache peta '
+          'tidak ikut dihapus.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    setState(() => _deleting = true);
+    try {
+      await ref.read(profileProvider.notifier).deletePersonalData();
+      ref.read(pinnedDestinationsProvider.notifier).clear();
+      ref.read(sessionProvider.notifier).lock();
+      final profile = ref.read(profileProvider).profile;
+      if (profile != null) {
+        await ref.read(preferencesProvider.notifier).load(profile.id);
+      }
+      _initialized = false;
+      if (!context.mounted) return;
+      setState(
+        () => _privacyMessage =
+            'Data pribadi dihapus. Preferensi kembali ke nilai awal.',
+      );
+    } catch (error, stack) {
+      AppLogger.error('Penghapusan data gagal', error, stack, source: 'profil');
+      if (!context.mounted) return;
+      setState(() => _privacyMessage = 'Penghapusan gagal. Coba lagi.');
+    } finally {
+      if (mounted) setState(() => _deleting = false);
     }
   }
 

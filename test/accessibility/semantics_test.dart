@@ -6,6 +6,8 @@ import 'package:simeulue_jejak/app/app.dart';
 import 'package:simeulue_jejak/app/providers.dart';
 import 'package:simeulue_jejak/core/database/app_database.dart';
 
+import '../support/privacy_overrides.dart';
+
 void main() {
   testWidgets('shell: setiap kontrol utama punya label Semantics', (
     tester,
@@ -18,6 +20,7 @@ void main() {
             appDatabaseProvider.overrideWithValue(
               AppDatabase.forTesting(NativeDatabase.memory()),
             ),
+            acceptedPrivacyConsentOverride,
           ],
           child: const SimeulueJejakApp(),
         ),

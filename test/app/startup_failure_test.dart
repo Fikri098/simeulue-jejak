@@ -6,6 +6,8 @@ import 'package:simeulue_jejak/app/app.dart';
 import 'package:simeulue_jejak/app/providers.dart';
 import 'package:simeulue_jejak/core/database/app_database.dart';
 
+import '../support/privacy_overrides.dart';
+
 class _FailingOnceCatalogNotifier extends CatalogNotifier {
   int _calls = 0;
 
@@ -29,6 +31,7 @@ void main() {
           overrides: [
             appDatabaseProvider.overrideWithValue(database),
             catalogProvider.overrideWith(_FailingOnceCatalogNotifier.new),
+            acceptedPrivacyConsentOverride,
           ],
           child: const SimeulueJejakApp(),
         ),

@@ -1,0 +1,40 @@
+F-08 — Pengukuran cold start (26–27 Nov 2026)
+Perangkat : emulator-5554 / Pixel_7 / Android 17 (API 37), 1080x2400
+Artefak   : build/app/outputs/flutter-apk/app-release-p0c-env-verify.apk
+            (25 Nov 2026, 71.725.565 byte; tidak dibangun ulang setelah F-07
+            karena env signing tidak tersedia)
+Metode    : tiap percobaan [am force-stop -> jeda 1200-1500 ms -> logcat -c ->
+            am start -W -n com.simeuluejejak.simeulue_jejak/.MainActivity].
+            TotalTime dibaca dari output `am start -W`.
+            Sesi B juga membaca `ActivityTaskManager: Fully drawn ... +NsNms`.
+            TimeToTab pada sesi A = polling `uiautomator dump` hingga node
+            "Jelajah" muncul; nilai ini memasukkan overhead polling.
+
+SESI A — 26 Nov 2026, backend GPU gfxstream, jaringan tersedia
+Trial | TotalTime (ms) | TimeToTab (ms) | Ready
+1     | 2436           | 8752           | ya
+2     | 1104           | 6793           | ya
+3     | 1278           | 6172           | ya
+4     | 1087           | 10139          | ya
+5     | 1129           | 6238           | ya
+TotalTime: median 1129, min 1087, maks 2436 (5/5 < 3000 ms)
+TimeToTab: median 6793, min 6172, maks 10139 (termasuk overhead polling)
+
+SESI B — 27 Nov 2026, backend GPU swiftshader, jaringan dipulihkan
+Trial | TotalTime (ms) | Fully drawn (ms)
+1     | 2059           | 2059
+2     | 2998           | 2998
+3     | 4411           | 4411
+4     | 2788           | 2788
+5     | 1417           | 1417
+TotalTime/Fully drawn: median 2788, min 1417, maks 4411 (4/5 < 3000 ms)
+
+GABUNGAN (10 percobaan):
+  Terurut: 1087, 1104, 1129, 1278, 1417, 2059, 2436, 2788, 2998, 4411
+  Median 1738 ms; minimum 1087 ms; maksimum 4411 ms; 9/10 < 3000 ms.
+
+Catatan   : `am start -W TotalTime` mengukur hingga aktivitas selesai
+            diluncurkan/digambar pada sesi B (nilai sama dengan `Fully drawn`).
+            Target NFR-02 `< 3 s` terpenuhi pada mayoritas percobaan, tetapi
+            tidak konsisten: satu outlier 4411 ms terjadi pada sesi swiftshader.
+            Klaim "< 3 s" tidak dapat dinyatakan tanpa syarat.

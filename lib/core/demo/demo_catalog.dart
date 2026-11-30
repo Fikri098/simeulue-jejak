@@ -5,9 +5,9 @@ import 'package:simeulue_jejak/features/catalog/domain/entities/opening_hours.da
 
 abstract final class DemoCatalog {
   static const String banner =
-      'MODE DEMO - bukan data nyata. Nama, koordinat, dan jam buka hanya untuk pengujian.';
+      'MODE DEMO — bukan data nyata. Nama, koordinat, dan jam buka hanya untuk pengujian.';
   static const String sourceNote =
-      'MODE DEMO - data sintetis untuk pengujian UI; bukan destinasi nyata di Simeulue.';
+      'MODE DEMO — bukan data nyata; data sintetis untuk pengujian UI, bukan destinasi nyata di Simeulue.';
   static final DateTime updatedAt = DateTime.utc(2026, 1, 1);
 
   static List<CatalogEntry> entries() {
@@ -121,7 +121,7 @@ abstract final class DemoCatalog {
         id: ids[i],
         slug: ids[i],
         name: names[i],
-        description: 'MODE DEMO - data sintetis untuk pengujian antarmuka.',
+        description: 'MODE DEMO — bukan data nyata; data sintetis untuk pengujian antarmuka.',
         category: categories[i],
         latitude: coords[i].latitude,
         longitude: coords[i].longitude,

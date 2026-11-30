@@ -1,0 +1,87 @@
+F-09 — Bukti runtime pasca-perbaikan (29 Nov 2026)
+Perangkat : emulator-5554 / Pixel_7 / Android 17 (API 37), 1080x2400
+Artefak   : build/app/outputs/flutter-apk/app-debug.apk
+            190.324.616 byte, dibangun 29 Nov 2026 05:29
+Mode      : MODE DEMO — bukan data nyata; build debug, data sintetis.
+Tujuan    : menguji patch RestorableShell + Muat rencana tersimpan.
+
+Verifikasi statik (script scripts/verify_f09.ps1, exit 0)
+  Dart 3.14.0 / Flutter 3.50.0
+  dart format --output=none --set-exit-if-changed lib test -> 0 file berubah
+  flutter analyze -> No issues found!
+  flutter test --reporter compact -> 83 passed, 0 failed
+  git diff --check -> exit 0
+  flutter build apk --debug -> √ Built build\app\outputs\flutter-apk\app-debug.apk
+
+TC-32 — Tab dipulihkan setelah process death
+  am force-stop; logcat -c; am start -n .../.MainActivity
+  tap tab Peta (675,2253); uiautomator dump -> f09_tc32_before_fixed.xml
+  input keyevent 3 (HOME); am kill com.simeuluejejak.simeulue_jejak
+  pid sebelum kill = 2824; pid setelah kill = kosong (proses mati)
+  am start -n .../.MainActivity -> pid relaunch = 4832
+  uiautomator dump -> f09_tc32_after_fixed.xml
+  Hasil sebelum : node "Peta&#10;Tab 3 of 4" selected="true"
+  Hasil sesudah : node "Peta&#10;Tab 3 of 4" selected="true"
+                  node "Jelajah&#10;Tab 1 of 4" selected="false"
+  E/flutter = 0, FATAL EXCEPTION = 0
+ interpretasi: LULUS. Berbeda dengan baseline (Peta -> Jelajah).
+
+TC-33 — Perubahan konfigurasi (rotasi)
+  tap tab Rencana (405,2253); Susun rencana menghasilkan "HARI 1 / 20 min tempuh"
+  settings put system accelerometer_rotation 0
+  settings put system user_rotation 1
+  uiautomator dump -> f09_tc33_rotated_fixed.xml (2400x1080)
+  Hasil: node "Rencana&#10;Tab 2 of 4" selected="true"
+         node "HARI 1 / 20 min tempuh" tetap tampil
+  E/flutter = 0, FATAL EXCEPTION = 0
+  Dikembalikan: user_rotation=0, accelerometer_rotation=1
+  Interpretasi: LULUS untuk tab dan rencana saat rotasi. Status keseluruhan tetap
+  P karena parameter draft (Jumlah hari/Mulai/Selesai/Stop) belum diuji ulang
+  setelah process death dan tidak masuk restoration bucket secara sengaja.
+
+TC-35 — Rencana tersimpan dapat dimuat dari UI
+  Di tab Rencana: Susun rencana -> Simpan rencana (540,2106)
+  Snackbar terverifikasi: "Rencana tersimpan lokal." (f09_tc35_saved.xml)
+  HOME; am kill; am start -> pid relaunch = 5715
+  f09_tc35_relaunch.xml: tab "Rencana" selected="true"
+  scroll; tap "Muat rencana tersimpan" (540,735)
+  f09_tc35_loaded4.xml:
+    "Rencana tersimpan ditampilkan: Rencana 2026-11-29 05:35:10.243347"
+    "HARI 1 / 0 min tempuh" + 4 stop dari data demo
+    Catatan internal: estimasi tempuh sengaja belum dihitung ulang.
+  Basis data setelah dimuat: itineraries = 1, itinerary_items = 4
+    (tidak ada baris duplikat setelah tombol ditekan)
+  E/flutter = 0, FATAL EXCEPTION = 0
+  Interpretasi: LULUS.
+
+TC-34 — PIN tidak dipulihkan
+  Tab Profil -> Set PIN -> PIN 4 digit demo -> Simpan
+  Snackbar terverifikasi: "PIN tersimpan. Tidak ada pemulihan PIN di MVP."
+  HOME; am kill; am start -> pid relaunch = 6815
+  uiautomator dump -> f09_tc34_after.xml
+  Hasil: "Masukkan PIN", "PIN hanya proteksi antarmuka...", tombol "Buka",
+         EditText password dengan text kosong; tidak ada "1234" di dump.
+  E/flutter = 0, FATAL EXCEPTION = 0.
+  Catatan logcat: satu kemunculan "1234" berasal dari echo perintah adb
+  ("input text 1234"), bukan dari log aplikasi.
+  Interpretasi: LULUS. Sesi terkunci ulang sesuai perilaku keamanan yang
+  diharapkan; PIN tidak disimpan di restoration bundle.
+  Status demo setelah uji: PIN dihapus lagi lewat UI, aplikasi di-force-stop.
+
+Kesimpulan
+  TC-32 S4, TC-34 S4, TC-35 S4; TC-33 P (parsial).
+  F-09 dapat ditutup untuk ruang lingkup yang disepakati. Aplikasi tetap
+  BELUM production ready karena F-08 rilis/dataset nyata, F-10, NFR-02,
+  dan review pembimbing masih terbuka.
+
+File bukti:
+  docs/evidence/f09_tc32_before_fixed.xml
+  docs/evidence/f09_tc32_after_fixed.xml
+  docs/evidence/f09_tc33_rotated_fixed.xml
+  docs/evidence/f09_tc35_saved.xml
+  docs/evidence/f09_tc35_relaunch.xml
+  docs/evidence/f09_tc35_scrolled.xml
+  docs/evidence/f09_tc35_loaded4.xml
+  docs/evidence/f09_tc34_after.xml
+  docs/evidence/f09_verify_final.txt
+  docs/evidence/f09_runtime_postfix.txt (file ini)

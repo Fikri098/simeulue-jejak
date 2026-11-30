@@ -1,7 +1,7 @@
 # 9. Product Requirements Document (PRD) — Simeulue Jejak
 
-Versi: 0.2 — validasi internal 25 November 2026  
-Status: Siap untuk review pembimbing; validasi internal terhadap implementasi selesai, tetapi **belum** ada tanda tangan/finalisasi formal dari pembimbing. Rincian: [`20-prd-srs-validation.md`](20-prd-srs-validation.md).  
+Versi: 0.3 — validasi internal 25–27 November 2026<br>
+Status: Siap untuk review pembimbing; validasi internal terhadap implementasi selesai, tetapi **belum** ada tanda tangan/finalisasi formal dari pembimbing. Rincian: [`20-prd-srs-validation.md`](20-prd-srs-validation.md).<br>
 Hubungan dengan rencana 224 langkah: merealisasikan bagian **A (Requirement Engineering)** dan sebagian **E (Information Architecture)**.
 
 > Catatan penamaan: rencana awal memakai nama generik **"Smart Trip"**. Produk yang dibangun memakai nama **Simeulue Jejak** sesuai keputusan yang sudah disepakati. "Smart" diartikan sebagai kemampuan komputasi (rekomendasi + itinerary + waypoint), bukan sebagai fitur tersendiri.
@@ -155,8 +155,8 @@ Catatan: navigasi 4 tab mengikuti [`05-design-system.md`](05-design-system.md) �
 - Kredensial Supabase tersedia di lingkungan staging gitignored ⇒ sinkronisasi sudah diuji end-to-end; nilai konfigurasi tidak pernah ditulis ke repo/dokumentasi. Kredensial produksi tidak disimpan di repo.
 - Android SDK terdeteksi ⇒ build release APK terverifikasi (**71.725.565 byte**, define dummy, v2/1 signer). JAVA_HOME yang dipakai untuk `apksigner` adalah JBR Android Studio, bukan path lama yang tidak valid. Penandatanganan kini memakai environment variable/repository secret; lihat [`19-p0c-release-security.md`](19-p0c-release-security.md).
 - Template pengumpulan data: [`../data/templates`](../data/templates); panduan: [`06-data-collection-guide.md`](06-data-collection-guide.md).
-- Pengukuran cold start `< 3 s` dan uji render tile offline penuh belum dicatat ⇒ klaim NFR-01/NFR-02 dibatasi pada bukti yang ada; lihat [`20-prd-srs-validation.md`](20-prd-srs-validation.md).
+- Cold start artefak rilis 25 Nov terukur 10x (9/10 < 3 s, median 1738 ms, outlier 4411 ms ⇒ `P`) dan render tile offline terverifikasi pada build debug `MODE DEMO` tanpa jaringan ⇒ klaim NFR-01/NFR-02 tetap dibatasi: konsistensi `< 3 s`, perangkat fisik menengah, dan dataset nyata belum terpenuhi; lihat [`22-f08-performance-offline-evidence.md`](22-f08-performance-offline-evidence.md) dan [`20-prd-srs-validation.md`](20-prd-srs-validation.md).
 
 ## 9.13 Validasi
 
-Validasi internal terhadap implementasi dan bukti uji telah selesai pada 25 Nov 2026; hasilnya tercatat di [`20-prd-srs-validation.md`](20-prd-srs-validation.md). Temuan koreksi: FR-10/BR-10 (feedback tidak dikirim), BR-11/API §4.3 (4 percobaan, tanpa jitter), angka build/test terbaru, dan status RTM. Validasi **formal bersama pembimbing belum dilakukan**; dokumen ini berstatus "siap untuk review", bukan "final disetujui". Setelah review, tandatangani status final di sini dan di [`01-srs.md`](01-srs.md).
+Validasi internal terhadap implementasi dan bukti uji selesai pada 25 Nov 2026 dan diperbarui untuk F-07/F-08 pada 26 Nov, F-09 pada 27 Nov, serta verifikasi ulang F-09 pada 29 Nov 2026; hasilnya tercatat di [`20-prd-srs-validation.md`](20-prd-srs-validation.md). Temuan koreksi: FR-10/BR-10 (feedback tidak dikirim), BR-11/API §4.3 (4 percobaan, tanpa jitter), angka build/test terbaru, status RTM, kosakata peta (F-07), bukti performa/offline terbatas (F-08), dan analisis + baseline + patch + verifikasi lifecycle/process-death (F-09 ditutup untuk ruang lingkup yang disepakati; TC-33 tetap `P`). Validasi **formal bersama pembimbing belum dilakukan**; dokumen ini berstatus "siap untuk review", bukan "final disetujui". Setelah review, tandatangani status final di sini dan di [`01-srs.md`](01-srs.md).

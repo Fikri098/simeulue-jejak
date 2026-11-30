@@ -137,7 +137,7 @@ class _MapPanel extends StatelessWidget {
                       child: Text(
                         downloading
                             ? 'Mengunduh tile... ${downloadProgress?.toStringAsFixed(0) ?? 0}%'
-                            : 'Cache peta: unduh region demo (maks. 5.000 tile)',
+                            : MapCacheLabel.download(destinations),
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,

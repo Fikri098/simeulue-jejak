@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -40,7 +41,10 @@ void main() {
     for (final file in files) {
       final String content;
       try {
-        content = file.readAsStringSync();
+        // Beberapa artefak bukti ditulis oleh PowerShell dengan enkode yang
+        // tidak selalu UTF-8 murni. Decode dengan allowMalformed tetap
+        // memindai bagian teks yang valid tanpa menggagalkan audit.
+        content = utf8.decode(file.readAsBytesSync(), allowMalformed: true);
       } on FormatException {
         // File teks yang ternyata biner dilewati dengan aman.
         continue;

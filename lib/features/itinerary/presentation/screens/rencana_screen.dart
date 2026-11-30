@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:simeulue_jejak/app/providers.dart';
+import 'package:simeulue_jejak/core/observability/app_logger.dart';
 import 'package:simeulue_jejak/core/theme/app_theme.dart';
 import 'package:simeulue_jejak/core/theme/tokens/app_tokens.dart';
 import 'package:simeulue_jejak/core/widgets/effects_scope.dart';
@@ -29,6 +30,7 @@ class _RencanaScreenState extends ConsumerState<RencanaScreen> {
   int _maxStops = 4;
   ItineraryPlan? _plan;
   String? _message;
+  bool _loadingSaved = false;
 
   @override
   void initState() {
@@ -193,6 +195,19 @@ class _RencanaScreenState extends ConsumerState<RencanaScreen> {
                     label: const Text('Susun rencana'),
                   ),
                 ),
+                const SizedBox(height: AppSpacing.sm),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: _loadingSaved ? null : _loadLatest,
+                    icon: const Icon(Icons.history, size: 18),
+                    label: Text(
+                      _loadingSaved
+                          ? 'Memuat rencana...'
+                          : 'Muat rencana tersimpan',
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -323,6 +338,61 @@ class _RencanaScreenState extends ConsumerState<RencanaScreen> {
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(const SnackBar(content: Text('Rencana tersimpan lokal.')));
+  }
+
+  Future<void> _loadLatest() async {
+    final profile = ref.read(profileProvider).profile;
+    if (profile == null || _loadingSaved) return;
+    setState(() => _loadingSaved = true);
+    try {
+      final saved = await ref
+          .read(itineraryRepositoryProvider)
+          .loadLatest(profile.id);
+      if (!mounted) return;
+      if (saved == null) {
+        setState(() {
+          _loadingSaved = false;
+          _message = 'Belum ada rencana tersimpan.';
+        });
+        return;
+      }
+      final stops = saved.stops
+          .map(
+            (stop) => PlannedStop(
+              destinationId: stop.destinationId,
+              dayIndex: stop.dayIndex,
+              startMinute: stop.startMinute,
+              endMinute: stop.endMinute,
+              locked: stop.locked,
+            ),
+          )
+          .toList();
+      setState(() {
+        _loadingSaved = false;
+        _plan = ItineraryPlan(
+          stops: stops,
+          travelMinutesByDay: const <int, int>{},
+          // Catatan sengaja masuk violations agar panel tidak mengklaim rencana
+          // tervalidasi: estimasi tempuh tidak dihitung ulang dari data tersimpan.
+          violations: const <String>[
+            'Estimasi tempuh belum dihitung ulang dari data tersimpan.',
+          ],
+        );
+        _message = 'Rencana tersimpan ditampilkan: ${saved.title}';
+      });
+    } catch (error, stack) {
+      AppLogger.error(
+        'Gagal memuat rencana tersimpan',
+        error,
+        stack,
+        source: 'itinerary',
+      );
+      if (!mounted) return;
+      setState(() {
+        _loadingSaved = false;
+        _message = 'Rencana tersimpan gagal dimuat.';
+      });
+    }
   }
 
   String _minuteLabel(int minutes) {

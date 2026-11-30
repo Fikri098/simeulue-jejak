@@ -9,6 +9,9 @@ plugins {
 
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
 val releaseRequested = gradle.startParameter.taskNames.any {
     it.contains("release", ignoreCase = true)
 }
@@ -23,7 +26,11 @@ val signingEnvNames = listOf(
     "SIMEULUE_KEYSTORE_FILE",
 )
 val hasEnvSigning = signingEnvNames.all { envSigningValue(it) != null }
-val canSignRelease = keystorePropertiesFile.exists() || hasEnvSigning
+val hasFileSigning = listOf("storePassword", "keyPassword").all { name ->
+    val value = keystoreProperties.getProperty(name)?.trim()
+    !value.isNullOrBlank() && !value.startsWith("env:", ignoreCase = true)
+}
+val canSignRelease = hasFileSigning || hasEnvSigning
 
 if (releaseRequested && !canSignRelease) {
     throw GradleException(
@@ -33,10 +40,6 @@ if (releaseRequested && !canSignRelease) {
             "variable (atau GitHub Actions secret). Jangan menyimpan password " +
             "keystore plaintext di android/key.properties; fallback debug sudah dihapus.",
     )
-}
-
-if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
 /// Nilai diambil dari environment variable lebih dulu. File key.properties

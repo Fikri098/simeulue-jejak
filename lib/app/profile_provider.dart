@@ -49,6 +49,13 @@ class LocalProfileNotifier extends Notifier<LocalProfileState> {
     await load();
   }
 
+  Future<void> deletePersonalData() async {
+    final profile = state.profile;
+    if (profile == null) return;
+    await ref.read(profileRepositoryProvider).deletePersonalData(profile.id);
+    await load();
+  }
+
   Future<bool> verifyPin(String pin) async {
     final profile = state.profile;
     if (profile == null) return false;

@@ -3,6 +3,7 @@ import 'package:flutter_map_tile_caching/flutter_map_tile_caching.dart';
 
 class MapCacheService {
   static const String storeName = 'simeulue';
+  static const int maxTiles = 5000;
 
   static Future<void>? _initialization;
   static Object? _lastError;
@@ -29,7 +30,7 @@ class MapCacheService {
     await ensureInitialized();
     const store = FMTCStore(storeName);
     if (!await store.manage.ready) {
-      await store.manage.create(maxLength: 5000);
+      await store.manage.create(maxLength: maxTiles);
     }
   }
 

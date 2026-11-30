@@ -8,8 +8,6 @@ Universitas Islam Negeri Ar-Raniry Banda Aceh
 **Pembimbing I:** [Pembimbing I]  
 **Pembimbing II:** [Pembimbing II]
 
-> Catatan penyusunan: teks di dalam tanda kurung siku merupakan placeholder identitas yang harus diganti sebelum pengumpulan. Proposal ini menyajikan Bab I–III sesuai permintaan; Bab IV (Jadwal Kegiatan), Bab V (Kelebihan dan Kekurangan Produk), serta lampiran akademik lain disusun terpisah sesuai pedoman fakultas.
-
 ---
 
 ## Uraian Singkat Produk
@@ -21,6 +19,14 @@ Pengembangan menggunakan pendekatan prototipe yang dipadukan dengan tahapan sikl
 Luaran yang diharapkan adalah prototipe Android yang tetap dapat dipakai tanpa jaringan setelah unduhan awal, dokumentasi kebutuhan dan keputusan arsitektur, serta bukti pengujian yang dapat direproduksi. Pada tahap proposal ini, ruang lingkup data dibatasi pada tiga destinasi terverifikasi dalam satu klaster percontohan; target pengembangan lanjutan adalah delapan hingga dua belas destinasi. Evaluasi akademik direncanakan menggunakan skenario preferensi, perbandingan baseline, penilaian pengguna, dan pengujian funkcional. Status dokumen persyaratan saat ini adalah hasil validasi internal yang siap ditinjau pembimbing, bukan persetujuan final.
 
 **Kata kunci:** aplikasi offline-first; rekomendasi dapat dijelaskan; itinerary; peta offline; Simeulue.
+
+---
+
+## DAFTAR LAMPIRAN
+
+Lampiran 1 – Form observasi dan verifikasi destinasi
+
+Lampiran 2 – Ringkasan bukti pengujian internal
 
 ---
 
@@ -181,7 +187,7 @@ Karakter antarmuka dirancang sebagai peta lapangan yang informatif, bukan dasbor
 
 Pengujian perangkat lunak mencakup pengujian unit, integrasi, antarmuka, dan penerimaan yang bertujuan menemukan cacat serta memberikan keyakinan bahwa sistem memenuhi kebutuhan (Sommerville, 2016). Pada produk ini, pengujian otomatis dijalankan melalui kerangka pengujian Flutter, dilengkapi analisis statik, pemeriksaan format, dan audit kode untuk memastikan tidak ada secret yang tertanam di repositori.
 
-Penandatanganan APK rilis mengikuti mekanisme resmi Android, dengan kredensial yang disuntikkan melalui variabel lingkungan atau secret repository dan tidak dicetak pada log (Android Developers, n.d.-b). Observabilitas dibatasi pada logger lokal yang menyimpan ringkasan kejadian dalam memori dan menyamarkan pola sensitif sebelum ditulis ke log perangkat. Tidak ada layanan pelaporan kerusakan eksternal pada cakupan ini, sehingga kebijakan privasi pengguna tidak memerlukan persetujuan pengumpulan data di luar perangkat.
+Penandatanganan APK rilis mengikuti mekanisme resmi Android, dengan kredensial yang disuntikkan melalui variabel lingkungan atau secret repository dan tidak dicetak pada log (Android Developers, n.d.-b). Observabilitas dibatasi pada logger lokal yang menyimpan ringkasan kejadian dalam memori dan menyamarkan pola sensitif sebelum ditulis ke log perangkat. Tidak ada layanan pelaporan kerusakan eksternal pada cakupan ini. Kebijakan privasi versi 1.0 disusun untuk menggambarkan praktik tersebut, dan persetujuan pengguna dicatat per versi pada penyimpanan lokal; tidak ada pengumpulan data di luar perangkat yang memerlukan izin tambahan.
 
 ### 2.14 Ringkasan Posisi Tinjauan Pustaka
 
@@ -189,7 +195,7 @@ Rujukan-rujukan di atas membentuk dasar pengembangan yang koheren. Rekayasa kebu
 
 ---
 
-## BAB III. METODE PENGEMBANGAN PRODUK TI
+## BAB III. METODE PENGEMBANGAN PRODUK
 
 Bab ini menjelaskan cara pengembangan produk dilakukan, mulai dari pendekatan dan tahapan kerja, instrumen pengumpulan data, alat yang dipakai, waktu dan lokasi, penentuan sampel data, teknik pengumpulan dan analisis, strategi pengujian, hingga aspek etika. Uraian disusun runut agar pembaca dapat menelusuri keputusan yang diambil dan membedakan hasil yang sudah memiliki bukti dari pekerjaan yang masih terbuka.
 
@@ -238,7 +244,7 @@ Implementasi dilakukan secara bertahap sesuai modul. Domain rekomendasi dan itin
 
 #### 3.2.6 Pengujian Otomatis dan Statik
 
-Pengujian otomatis mencakup pengujian unit logika rekomendasi, itinerary, hashing PIN, retry sinkronisasi, paginasi, transaksi basis data, dan audit secret. Pengujian widget mencakup tampilan detail destinasi, status sinkronisasi, kontrol efek visual, dan penanganan kegagalan startup. Analisis statik dan pemeriksaan format dijalankan sebelum setiap build. Hasil verifikasi terakhir menunjukkan 88 berkas terformat tanpa perubahan, analisis statik tanpa temuan, dan 77 pengujian lulus tanpa kegagalan.
+Pengujian otomatis mencakup pengujian unit logika rekomendasi, itinerary, hashing PIN, retry sinkronisasi, paginasi, transaksi basis data, audit secret, penyimpanan persetujuan, dan penghapusan data pribadi. Pengujian widget mencakup tampilan detail destinasi, status sinkronisasi, kontrol efek visual, penanganan kegagalan startup, serta alur dialog dan halaman kebijakan privasi. Analisis statik dan pemeriksaan format dijalankan sebelum setiap build. Hasil verifikasi terakhir menunjukkan pemeriksaan format tanpa perubahan, analisis statik tanpa temuan, dan 88 pengujian lulus tanpa kegagalan.
 
 #### 3.2.7 Sinkronisasi dan Pengujian Runtime
 
@@ -305,31 +311,94 @@ Data yang sudah terkumpul disimpan terpisah dari data demo. Data yang masih bers
 
 Analisis data dibagi menjadi tiga bagian.
 
-**Rekomendasi.** Sepuluh skenario preferensi dijalankan pada engine dengan bobot tetap. Hasil dibandingkan dengan dua baseline, yaitu urutan terdekat dari titik awal dan urutan acak deterministik dengan seed tetap. Metrik yang dipakai adalah precision pada satu dan dua hasil teratas, mean reciprocal rank untuk posisi pertama yang relevan, dan cakupan alasan. Daftar relevan disusun manual oleh verifikator tanpa melihat skor engine.
+**Rekomendasi.** Sepuluh skenario preferensi dijalankan pada mesin rekomendasi dengan bobot tetap. Hasil dibandingkan dengan dua baseline, yaitu urutan terdekat dari titik awal dan urutan acak deterministik dengan seed tetap. Metrik yang dipakai adalah precision pada satu dan dua hasil teratas, mean reciprocal rank untuk posisi pertama yang relevan, dan cakupan alasan. Daftar relevan disusun manual oleh verifikator tanpa melihat skor mesin.
 
 **Itinerary.** Sepuluh skenario dengan jam aktif dan titik awal berbeda diuji. Validitas dinilai dari ketiadaan bentrok jam buka, durasi nonnegatif, tidak terlewatinya jam aktif, dan tetap hadirnya item terkunci. Efisiensi dibandingkan dengan baseline terdekat-first, sedangkan stabilitas dilihat dari determinisme hasil untuk input yang sama.
 
-**Kebergunaan.** Penilaian memakai SUS sepuluh item dan tiga sampai lima tugas penyelesaian, yaitu memilih preferensi dan memahami alasan rekomendasi, menyusun itinerary satu hari dengan satu item terkunci, mengunduh region peta dan melihat posisi, serta mengganti profil dengan PIN. Data dianalisis secara deskriptif dengan menyajikan skor per partisipan dan rata-rata. Tidak ada klaim inferensial yang melampaui jumlah sampel yang tersedia.
+**Kebergunaan.** Penilaian memakai SUS (System Usability Scale) sepuluh item dan tiga sampai lima tugas penyelesaian, yaitu memilih preferensi dan memahami alasan rekomendasi, menyusun itinerary satu hari dengan satu item terkunci, mengunduh region peta dan melihat posisi, serta mengganti profil dengan PIN. Data dianalisis secara deskriptif dengan menyajikan skor per partisipan dan rata-rata. Tidak ada klaim inferensial yang melampaui jumlah sampel yang tersedia.
 
 ### 3.9 Strategi Pengujian dan Validasi Produk
 
 Strategi pengujian menggabungkan pengujian otomatis, pengujian statik, dan pengujian runtime. Pengujian otomatis mencakup logika domain, basis data, sinkronisasi, observabilitas lokal, kontras warna, efek visual, dan struktur data. Pengujian statik mencakup format kode, analisis tanpa temuan, serta audit bahwa tidak ada URL proyek nyata, kunci, token, atau password yang tertanam di repositori teks. Pengujian runtime mencakup pemasangan APK tersigned, pembukaan empat tab dengan TalkBack dan ukuran teks besar, serta pemeriksaan log perangkat yang telah disanitasi.
 
-Hasil yang tercatat hingga validasi akhir adalah 77 pengujian lulus tanpa kegagalan, analisis statik tanpa temuan, format tanpa perubahan, APK rilis terverifikasi dengan skema v2 dan satu penandatangan, serta smoke runtime tanpa kesalahan Flutter atau hentian paksa. Matriks penelusuran kebutuhan memetakan kebutuhan ke artefak dan kasus uji, sehingga cakupan yang belum diuji dapat dibedakan secara jelas dari cakupan yang sudah lulus.
+Hasil yang tercatat hingga validasi akhir adalah 88 pengujian lulus tanpa kegagalan, analisis statik tanpa temuan, format tanpa perubahan, APK rilis terverifikasi dengan skema v2 dan satu penandatangan, serta smoke runtime tanpa kesalahan Flutter atau hentian paksa. Matriks penelusuran kebutuhan memetakan kebutuhan ke artefak dan kasus uji, termasuk kasus privasi/konsent yang ditambahkan pada tahap perbaikan, sehingga cakupan yang belum diuji dapat dibedakan secara jelas dari cakupan yang sudah lulus.
 
-Batasan pengujian tetap dinyatakan. Pengukuran waktu mulai aplikasi, render penuh peta tanpa jaringan, pemulihan setelah proses aplikasi dimatikan sistem, serta kebijakan privasi dan persetujuan pengguna belum memiliki bukti formal. Keterbatasan ini menjadi masukan bagi tahap evaluasi dan penyusunan Bab V.
+Batasan pengujian tetap dinyatakan. Pengukuran waktu mulai aplikasi dan render peta tanpa jaringan baru memiliki bukti terbatas pada artefak dan konfigurasi tertentu, sedangkan pemulihan setelah proses aplikasi dimatikan sistem serta alur privasi/konsent telah diuji secara internal. Validasi formal dengan dataset nyata, perangkat fisik menengah, dan partisipan belum dilakukan. Keterbatasan ini menjadi masukan bagi tahap evaluasi dan penyusunan Bab V.
 
 ### 3.10 Etika, Privasi, dan Batasan Penelitian
 
 Pengumpulan data destinasi tidak mempublikasikan nomor pribadi tanpa izin, lokasi sensitif tanpa pertimbangan pengelola, atau foto tanpa sumber dan lisensi yang jelas. Setiap sumber dicantumkan pada detail destinasi. Partisipan penilaian kebergunaan diberi penjelasan singkat tentang tujuan pengumpulan, diberi pilihan untuk tidak mengikuti, dan datanya dianonimkan.
 
-Data pribadi seperti preferensi dan PIN tetap berada di perangkat. PIN disimpan sebagai hash beserta salt dan dinyatakan sebagai perlindungan antarmuka, bukan autentikasi akun. Logger lokal menyamarkan URL, token, kunci, dan pola sensitif lain sebelum menulis ke log perangkat. Tidak ada pengiriman data pengguna ke server pada cakupan produk ini. Nilai konfigurasi lingkungan tidak ditampilkan, tidak disalin ke dokumentasi, dan tidak dicetak pada log.
+Data pribadi seperti preferensi dan PIN tetap lokal; PIN adalah hash bergaram dan hanya mengunci antarmuka, bukan autentikasi akun. Logger menyamarkan pola sensitif dan tidak mengirim log. Kebijakan versi 1.0, persetujuan per versi, dan tombol hapus data pribadi tersedia; izin lokasi tetap on-demand dan dapat ditolak. Nilai konfigurasi lingkungan tidak ditampilkan, tidak disalin ke dokumentasi, dan tidak dicetak pada log.
 
 ### 3.11 Luaran Tahap Ini dan Pekerjaan Lanjutan
 
 Luaran yang telah dihasilkan pada tahap ini adalah prototipe Android yang dapat dijalankan, dokumentasi kebutuhan dan arsitektur, skema data, spesifikasi algoritma, matriks penelusuran kebutuhan, serta bukti pengujian internal. Dokumen persyaratan berstatus siap untuk ditinjau pembimbing, bukan disetujui secara final.
 
-Pekerjaan lanjutan yang tercatat adalah perapihan kosakata unduhan peta, pengukuran waktu mulai aplikasi, pengujian render peta tanpa jaringan secara penuh, pengujian pemulihan setelah proses dimatikan sistem, penyusunan kebijakan privasi dan persetujuan pengguna, perluasan dataset menjadi delapan sampai dua belas destinasi, serta pelaksanaan evaluasi akademik dengan partisipan yang ditetapkan. Seluruh pekerjaan tersebut sengaja dinyatakan terbuka agar laporan akhir tidak memuat klaim yang belum dapat dibuktikan.
+Perapihan kosakata peta, pengukuran cold start, uji offline build debug, pemulihan proses, serta kebijakan privasi/konsent telah dilakukan. Pekerjaan lanjutan yang tercatat adalah bukti kinerja dan offline dengan artefak rilis serta dataset nyata, smoke runtime F-10, perluasan dataset menjadi delapan sampai dua belas destinasi, dan evaluasi dengan partisipan. Pekerjaan ini sengaja dibiarkan terbuka agar laporan akhir tidak memuat klaim tanpa bukti.
+
+---
+
+## BAB IV. JADWAL KEGIATAN
+
+Bab ini menyajikan rencana waktu pengembangan produk dalam bentuk matriks. Waktu dinyatakan dalam pekan pada Oktober 2026, dengan tanggal kalender yang diambil dari bulan tersebut, agar jadwal dapat disesuaikan dengan kalender akademik dan ketersediaan pembimbing. Beberapa kegiatan sengaja direncanakan berjalan paralel karena luaran suatu kegiatan dapat langsung menjadi masukan bagi kegiatan berikutnya.
+
+### 4.1 Asumsi dan Ruang Lingkup Waktu
+
+Rencana mencakup lima pekan pada Oktober 2026, yaitu 1–7, 8–14, 15–21, 22–28, dan 29–31 Oktober. Studi literatur dan perumusan masalah berlangsung pada pekan pertama, diikuti oleh analisis kebutuhan dan rancangan arsitektur. Pengumpulan data destinasi dan implementasi modul inti berjalan bersamaan pada pekan kedua dan ketiga. Pengujian, perbaikan, serta penyusunan laporan dilakukan pada pekan keempat dan kelima. Seluruh uraian ini adalah rencana, bukan catatan realisasi; dengan demikian tidak ada klaim bahwa kegiatan telah selesai sesuai jadwal.
+
+### 4.2 Matriks Kegiatan
+
+**Tabel 4.1 Matriks rencana kegiatan pengembangan produk**
+
+| Kegiatan | 1–7 Okt | 8–14 Okt | 15–21 Okt | 22–28 Okt | 29–31 Okt | Luaran |
+|---|---|---|---|---|---|---|
+| Studi literatur & rumusan | x |  |  |  |  | Literatur & rumusan masalah |
+| Analisis kebutuhan & arsitektur | x | x |  |  |  | SRS, PRD, ADR |
+| Pengumpulan & verifikasi data |  | x | x |  |  | Data terverifikasi |
+| Implementasi modul inti |  | x | x | x |  | Prototipe Android |
+| Pengujian & perbaikan |  |  | x | x |  | Bukti uji |
+| Evaluasi & laporan |  |  |  | x | x | Laporan akhir |
+
+Tanda x pada matriks menunjukkan pekan saat kegiatan direncanakan berlangsung. Baris yang memuat lebih dari satu tanda x menunjukkan kegiatan yang berlangsung lebih dari satu pekan atau berjalan paralel dengan kegiatan lain.
+
+### 4.3 Ketergantungan dan Penyesuaian
+
+Analisis kebutuhan menjadi prasyarat rancangan arsitektur, sedangkan rancangan data menjadi prasyarat pengumpulan destinasi dan implementasi penyimpanan lokal. Pengujian tidak menunggu seluruh modul selesai; setiap modul diuji setelah selesai agar perbaikan dapat dilakukan bertahap. Penyusunan laporan memakai bukti uji yang dihasilkan sepanjang kegiatan, sehingga tidak menumpuk di akhir jadwal. Apabila suatu kegiatan mundur, penyesuaian dilakukan dengan menggeser kegiatan yang bukan prasyarat, bukan dengan mengurangi cakupan pengujian.
+
+---
+
+## BAB V. KELEBIHAN DAN KEKURANGAN PRODUK
+
+Bab ini merangkum hasil dan batasan produk berdasarkan bukti internal pengujian, tanpa perbandingan dengan produk komersial yang belum diuji.
+
+### 5.1 Kelebihan Produk
+
+**Katalog dapat dibuka tanpa jaringan.** Basis data lokal menjadi sumber utama, sehingga destinasi, preferensi, dan itinerary tetap tersedia saat koneksi terputus. Sinkronisasi tidak menimpa data lokal sebelum transaksi berhasil.
+
+**Alasan rekomendasi dapat ditelusuri.** Mesin rekomendasi memakai bobot eksplisit dan menyertakan alasan pada setiap hasil.
+
+**Itinerary memperhatikan jam aktif.** Penyusun jadwal memeriksa jam buka, durasi, dan item terkunci serta mempertahankan pilihan pengguna.
+
+**Peta dan aksesibilitas menjadi bagian produk.** Region peta diundang ke cache ubin; kontrol utama memiliki label pembaca layar dan diuji pada teks besar serta ambang kontras.
+
+**Kredensial tidak tertanam di repositori.** Penandatanganan rilis membaca kredensial dari variabel lingkungan dan diaudit otomatis.
+
+### 5.2 Kekurangan dan Batasan
+
+**Data belum terverifikasi.** Entri pengujian adalah data demo berlabel "MODE DEMO — bukan data nyata"; nama, koordinat, dan jam bukanya belum layak dipakai sebagai informasi perjalanan.
+
+**Bukti kinerja dan offline masih terbatas.** Cold start memiliki satu outlier di atas tiga detik; render offline dibuktikan pada build debug `MODE DEMO`. Pemulihan proses dan privasi/konsent baru diuji internal, belum pada dataset nyata dan perangkat fisik menengah.
+
+**Privasi dan persetujuan telah diterapkan secara lokal.** Kebijakan versi 1.0, persetujuan per versi, dan hapus data pribadi tersedia tanpa layanan eksternal. PIN tetap mengunci antarmuka, bukan autentikasi akun; smoke runtime khusus belum dilakukan.
+
+**Evaluasi masih terbatas.** Dataset nyata yang direncanakan berjumlah delapan sampai dua belas destinasi, dan penilaian kebergunaan dengan partisipan belum dilaksanakan.
+
+**Produk belum siap produksi.** Kredensial rilis tidak tersedia di repositori, konfigurasi lingkungan tidak dibagikan, dan belum ada unggahan ke toko aplikasi.
+
+### 5.3 Arah Penyempurnaan
+
+Verifikasi destinasi menjadi prasyarat sebelum data demo dihapus. Bukti internal kinerja, offline, pemulihan proses, dan privasi telah dikumpulkan; validasi lanjutan memakai artefak rilis, dataset nyata, perangkat fisik menengah, dan partisipan sebelum evaluasi akademik.
 
 ---
 
@@ -343,7 +412,7 @@ Binder, S. (n.d.). *Drift documentation*. https://drift.simonbinder.eu
 
 Flutter Map Tile Caching contributors. (n.d.). *Documentation*. https://fmtc.dev
 
- flutter_map contributors. (n.d.). *flutter_map documentation*. https://docs.fleaflet.dev
+flutter_map contributors. (n.d.). *flutter_map documentation*. https://docs.fleaflet.dev
 
 Google. (n.d.-a). *Flutter documentation*. https://docs.flutter.dev
 
@@ -358,3 +427,39 @@ Riverpod. (n.d.). *Riverpod documentation*. https://riverpod.dev
 Sommerville, I. (2016). *Software engineering* (10th ed.). Pearson.
 
 Supabase. (n.d.). *Supabase documentation: PostgREST and row level security*. https://supabase.com/docs
+
+---
+
+## LAMPIRAN
+
+### Lampiran 1 – Form observasi dan verifikasi destinasi
+
+Form berikut dipakai sebagai templat pencatatan lapangan. Isian dalam tanda kurung siku harus diganti dengan data lapangan; tanggal verifikasi pada contoh ini adalah 15 Oktober 2026.
+
+**Tabel L1.1 Kolom form observasi destinasi**
+
+| Kolom | Isian |
+|---|---|
+| Nama destinasi | [Nama destinasi] |
+| Kategori | [Kategori] |
+| Koordinat | [Latitude, Longitude] |
+| Deskripsi faktual | [Deskripsi singkat] |
+| Jam buka | [Jam buka atau kosongkan bila belum terverifikasi] |
+| Kisaran biaya | [Kisaran biaya] |
+| Status akses | [Status akses] |
+| Sumber | [Sumber atau catatan lapangan] |
+| Metode verifikasi | [Metode verifikasi] |
+| Tanggal verifikasi | 15 Oktober 2026 |
+
+### Lampiran 2 – Ringkasan bukti pengujian internal
+
+Ringkasan ini merangkum bukti yang telah tercatat pada dokumentasi pengujian. Perintah dijalankan pada lingkungan pengembangan lokal.
+
+**Tabel L2.1 Ringkasan bukti pengujian internal**
+
+| Pemeriksaan | Perintah | Hasil |
+|---|---|---|
+| Format kode | `dart format --output=none --set-exit-if-changed lib test` | 88 berkas, 0 perubahan |
+| Analisis statik | `flutter analyze` | Tanpa temuan |
+| Pengujian otomatis | `flutter test --reporter compact` | 88 lulus, 0 gagal |
+| Tanda tangan APK | `apksigner verify -v` | Terverifikasi, skema v2, 1 penandatangan |
