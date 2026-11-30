@@ -140,3 +140,16 @@ Tidak ada deploy, migrasi produksi, rotasi kunci, unggah toko, atau nilai `confi
 | Statik dan build | `dart format` 0 file berubah; `flutter analyze` No issues found!; `git diff --check` exit 0; `flutter build apk --debug` lulus (230.812.236 byte). |
 | Batasan | Verifikasi F-10 bersifat internal/statik-otomatis; belum ada smoke runtime khusus F-10, build rilis baru, dataset nyata 8–12 destinasi, perangkat fisik menengah, atau review pembimbing. Aplikasi tetap belum production ready. |
 | Bukti | [`25-f10-privacy-consent.md`](25-f10-privacy-consent.md), `privacy_consent_test.dart`, `delete_personal_data_test.dart`, dan `privacy_consent_flow_test.dart`. |
+
+## 21.12 Eksekusi lokal lanjutan — 30 Nov 2026
+
+| Item | Hasil |
+|---|---|
+| Commit | `e9ae2b2` untuk proposal Bab IV–V dan artefak; `fe58d90` untuk catatan eksekusi lokal |
+| Remote | Bare repository lokal dipakai sebagai `origin`; commit terpush ke `main` dan `master`. Remote publik belum tersedia. |
+| Build | Release verifikasi dengan keystore sementara: v2 `true`, 1 signer, artefak `app-release-verify-local.apk`. Bukan artefak produksi. |
+| Deploy | Install lokal ke `emulator-5554` berhasil setelah paket lama dengan tanda tangan berbeda di-uninstall. |
+| Smoke umum | Dialog privasi muncul, 4 tab terdeteksi, 0 `FATAL EXCEPTION`/`E/flutter`. |
+| Smoke F-10 | **Nanti** tidak persisten, **Setuju** persisten, kebijakan dapat dibaca, dialog hapus muncul. Pemeriksaan pasca-hapus terhalang aplikasi lain yang merebut fokus emulator; lihat `docs/25` §25.10. |
+| Status | Aplikasi tetap **belum production ready**. Tidak ada deploy produksi, unggahan toko, rotasi kunci, atau pengungkapan nilai rahasia. |
+| Bukti | [`26-local-execution-verification.md`](26-local-execution-verification.md), `docs/evidence/f10_runtime_smoke.txt` |

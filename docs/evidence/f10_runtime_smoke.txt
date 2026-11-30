@@ -1,0 +1,19 @@
+﻿F-10 runtime smoke — 30 Nov 2026
+Target: emulator-5554, APK release verifikasi lokal (docs/26)
+Paket: com.simeuluejejak.simeulue_jejak
+
+HASIL OBSERVED
+1. Dialog Kebijakan Privasi dengan tombol Nanti/Setuju muncul ketika persetujuan belum disimpan.
+2. Setelah Setuju ditekan, dialog tidak muncul lagi pada peluncuran ulang; tab Jelajah, Rencana, Peta, Profil terdeteksi (Tab 1 of 4–Tab 4 of 4).
+3. Nanti tidak menyimpan: dialog muncul kembali setelah force-stop dan peluncuran ulang ketika persetujuan belum diberikan.
+4. Tab Profil menampilkan "Kebijakan privasi versi 1.0 telah disetujui.", tombol Lihat kebijakan privasi, dan tombol Hapus data pribadi.
+5. Halaman kebijakan dapat dibuka dari Profil; bagian isi kebijakan terdeteksi.
+6. Tombol Hapus data pribadi menampilkan dialog konfirmasi "Hapus data pribadi?" dengan Batal/Hapus; tombol Hapus ditekan.
+7. logcat -d -t 300: 0 FATAL EXCEPTION, 0 E/flutter.
+
+KETERBATASAN
+- Aplikasi lain (com.codelab.simulator) berulang kali merebut fokus emulator setelah penghapusan, sehingga status Profil pasca-hapus tidak dapat dipastikan lewat UI dump.
+- FC-03 tetap bersandar pada unit/widget test S4, bukan klaim runtime penuh.
+- Ini bukan build produksi, bukan deploy produksi, dan bukan persetujuan pembimbing.
+
+Kesimpulan: alur persetujuan dan penghapusan terverifikasi sebagian secara runtime; status aplikasi tetap belum production ready.

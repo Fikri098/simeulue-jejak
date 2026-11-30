@@ -46,3 +46,9 @@ Dokumen ini mencatat eksekusi bertahap yang diminta setelah commit proposal `e9a
 - Build release verifikasi dan install emulator berhasil dengan pembatasan yang dinyatakan di atas.
 - Masih terbuka: remote Git publik, target deploy produksi, kredensial signing produksi, review pembimbing, dataset 8–12 destinasi, perangkat fisik menengah, dan NFR-02.
 - Tidak ada nilai `config.staging.json`, password, atau isi keystore yang ditampilkan, disalin, atau didokumentasikan.
+
+## 26.5 Smoke runtime F-10 lanjutan
+
+Smoke runtime khusus F-10 dijalankan pada APK verifikasi yang sama di `emulator-5554`. Hasilnya: **Nanti** tidak menyimpan persetujuan, **Setuju** persisten setelah peluncuran ulang, halaman kebijakan dapat dibuka dari Profil, dan dialog konfirmasi **Hapus data pribadi?** muncul dengan tombol **Batal**/**Hapus**. `logcat` tidak menunjukkan `FATAL EXCEPTION` atau `E/flutter`.
+
+Keterbatasan: aplikasi lain di emulator berulang kali merebut fokus setelah penghapusan, sehingga status Profil pasca-hapus tidak diverifikasi lewat UI dump. Untuk FC-03, bukti tetap bertumpu pada unit/widget test `S4`, bukan klaim runtime penuh. Rincian ada di `docs/25` §25.10 dan `docs/evidence/f10_runtime_smoke.txt`.
