@@ -87,7 +87,8 @@ Hasil verifikasi hanya boleh diklaim setelah perintah benar-benar dijalankan.
 - `JAVA_HOME` level pengguna sudah diperbaiki ke JDK 17 valid; tidak ada kredensial yang berubah.
 - Remote masih bare repository lokal; remote publik belum tersedia.
 - Artefak rilis masih verifikasi dengan kunci sementara, bukan kunci produksi.
-- Firebase job sudah ada di CI tetapi belum dijalankan.
+- Firebase job sudah ada di CI tetapi belum dijalankan; job kini mengambil artefak signed, bukan artefak verifikasi.
+- `build-release` CI memakai keystore verifikasi ephemeral agar PR tidak gagal karena secret produksi; job `build-release-signed` ditambahkan dengan environment `production-signing`.
 - Dataset, perangkat fisik, placeholder akademik, dan review pembimbing masih terbuka.
 - Tidak ada password, token, atau isi keystore yang ditampilkan, disalin, atau disimpan dalam dokumen ini.
 - Aplikasi tetap **belum production ready**.

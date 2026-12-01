@@ -68,7 +68,7 @@ Keterbatasan: artefak yang diuji tetap RC verifikasi dengan konfigurasi dummy, b
 | Kunci | Keystore JKS sementara dibuat di temp dan dihapus setelah build; tidak ada kunci produksi yang dipakai atau diputar |
 | Deploy lokal | Paket lama di-uninstall, RC diinstal ke `emulator-5554`, diluncurkan lewat `am start -n .../MainActivity` |
 | Smoke RC | Dialog privasi muncul; setelah **Setuju**, 4 tab terdeteksi; 0 `FATAL EXCEPTION`/`E/flutter` |
-| Pipeline | `.github/workflows/ci.yml` mendapat job `deploy-firebase` yang hanya jalan pada `workflow_dispatch`, memakai `FIREBASE_TOKEN`, `FIREBASE_PROJECT`, `FIREBASE_APP_ID` dari secrets, dan grup `internal` |
+| Pipeline | `.github/workflows/ci.yml` memiliki job `verify`, `build-release` (keystore verifikasi ephemeral, tanpa secret produksi), `build-release-signed` (`workflow_dispatch`, environment `production-signing`, APK+AAB+checksum), dan `deploy-firebase` (`workflow_dispatch`, environment `firebase-internal`, grup `internal`, artefak signed) |
 | Eksekusi deploy Firebase | **Belum dijalankan** karena token/project/app ID belum tersedia; konfigurasi saja yang dibuat |
 | D_itunda | Placeholder akademik/revisi pembimbing (A1/A3) dan dataset 8–12 destinasi + perangkat fisik menengah (C2/C3) menunggu data nyata |
 
