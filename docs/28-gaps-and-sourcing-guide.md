@@ -13,7 +13,7 @@ Dokumen ini menjawab dua hal:
 
 | ID | Gate | Kekurangan | Dampak | Status |
 |---|---|---|---|---|
-| G-01 | PR-6 | Remote Git publik belum tersedia; `origin` masih bare repository lokal | CI host tidak berjalan, kolaborasi dan jejak publik belum ada | Terbuka |
+| G-01 | PR-6 | Remote GitHub sudah tersedia (`Fikri098/simeulue-jejak`); `main`/`master` sinkron, tetapi run CI GitHub belum diverifikasi | Kolaborasi/jejak publik ada; status CI host belum terbukti hijau | Parsial |
 | G-02 | PR-5 | Keystore produksi dan secret signing belum tersedia; artefak yang ada baru verifikasi dengan kunci sementara | Tidak ada build produksi yang sah | Terbuka |
 | G-03 | PR-5 | Konfigurasi runtime nyata (Supabase URL + anon key) belum tersedia; build memakai dummy | Aplikasi tidak terhubung ke backend nyata | Terbuka |
 | G-04 | PR-6 | Firebase secrets dan uji distribusi internal belum dijalankan | Deploy internal belum terbukti | Terbuka |
@@ -197,10 +197,12 @@ Gate **PR-1** (format/analyze/test) dan **PR-7** (audit secret) sudah terpenuhi.
 
 ## 28.5 Status saat ini dan langkah berikutnya
 
-- Commit terakhir: `ef274e1 ci: separate verification and signed release jobs`.
+- Commit terakhir lokal saat dokumen diperbarui: `1736db1 docs: add project gaps and sourcing guide` (lihat `git log` untuk status terbaru).
+- Remote GitHub: `https://github.com/Fikri098/simeulue-jejak.git`; `main` dan `master` sinkron sampai `1736db1`. Run CI GitHub belum diverifikasi.
 - CI memiliki job `verify`, `build-release` (verifikasi ephemeral), `build-release-signed` (ter-guarded), dan `deploy-firebase` (artefak signed).
-- Seluruh env signing, Firebase, Play, dan Supabase masih berstatus `False` di lingkungan lokal; tidak ada perangkat `adb` terhubung.
-- Remote masih bare repository lokal; dataset baru 3 destinasi; placeholder akademik belum terisi.
+- Smoke emulator 7 Des 2026: debug APK demo terpasang di `emulator-5554` (Pixel_7), consent tampil, 4 tab navigasi OK, `FATAL=0`, `E/flutter=0` (bukti: `docs/evidence/smoke_2026-12-07_emulator.md`). Ini bukan bukti perangkat fisik/produksi.
+- Seluruh env signing, Firebase, Play, dan Supabase masih berstatus `False` di lingkungan lokal; tidak ada perangkat fisik `adb` terhubung.
+- Dataset baru 3 destinasi; placeholder akademik belum terisi.
 - Aplikasi tetap **belum production ready**.
 
 Langkah berikutnya: penuhi G-01–G-12 sesuai urutan ketergantungan, simpan bukti di lokasi yang tercantum, lalu tutup gate di `docs/27-production-readiness-and-secrets.md` satu per satu. Status production ready hanya dinyatakan jika PR-1–PR-9 seluruhnya berbukti.
