@@ -13,7 +13,7 @@ Dokumen ini menjawab dua hal:
 
 | ID | Gate | Kekurangan | Dampak | Status |
 |---|---|---|---|---|
-| G-01 | PR-6 | Remote GitHub tersedia (`Fikri098/simeulue-jejak`), tetapi CI host **merah** pada step `flutter test` (2 run, 7 Des 2026) | Jejak publik ada; gate CI belum hijau sehingga job signed tidak bisa dijalankan | Parsial |
+| G-01 | PR-6 | Remote GitHub tersedia (`Fikri098/simeulue-jejak`), `main`/`master` sinkron; CI push **hijau** untuk commit `2644b9e` (run #3, 10 Des 2026) | Jejak publik ada; gate CI push terverifikasi. Job signed/deploy ter-skip pada push (per desain: butuh `workflow_dispatch` + secret). | Terpenuhi (push) |
 | G-02 | PR-5 | Secret signing dinyatakan sudah diset pemilik di GitHub (9 Des 2026); job `build-release-signed` belum dijalankan dan belum ada artefak signed untuk diverifikasi | Tanda tangan belum terbukti; artefak produksi belum ada | Parsial |
 | G-03 | PR-5 | Konfigurasi runtime nyata (Supabase URL + anon key) **belum** diset (konfirmasi pemilik, 9 Des 2026); build masih memakai dummy | Aplikasi belum terhubung ke backend nyata; `build-release-signed` akan gagal di guard secret | Terbuka |
 | G-04 | PR-6 | Firebase secrets `FIREBASE_TOKEN`/`FIREBASE_PROJECT`/`FIREBASE_APP_ID` **belum** diset (konfirmasi pemilik, 9 Des 2026) | Deploy internal belum terbukti | Terbuka |
@@ -210,11 +210,11 @@ Karena G-03 belum tertutup, satu-satunya artefak yang bisa dibuat dan dijalankan
 
 ## 28.5 Status saat ini dan langkah berikutnya
 
-- Commit terakhir lokal saat dokumen diperbarui: `ffadd8c docs: record emulator smoke and update gap status` (lihat `git log` untuk status terbaru).
-- Remote GitHub: `https://github.com/Fikri098/simeulue-jejak.git`; `main` dan `master` sinkron sampai `ffadd8c`.
-- **CI GitHub MERAH**: 2 run push ke `main` (7 Des 2026, `47758998832` dan `47760526874`) gagal pada step `flutter test`; job `build-release`/signed/Firebase ikut ter-skip karena `needs: verify`. Run `workflow_dispatch` signed **tidak akan berjalan** sampai `verify` hijau.
+- Commit terakhir lokal saat dokumen diperbarui: `2644b9e fix: stabilize ci tests and document secret status` (lihat `git log` untuk status terbaru).
+- Remote GitHub: `https://github.com/Fikri098/simeulue-jejak.git`; `main` dan `master` sinkron sampai `2644b9e`.
+- **CI GitHub HIJAU (push, G-01):** run #3 untuk `2644b9e` (`48592371371`, 10 Des 2026) sukses: `Format, analyze, test` sukses, `Build release (verification config)` sukses (artefak verifikasi), `Build produksi bertanda tangan` dan `deploy-firebase` **skipped** karena event `push` (sesuai desain; butuh `workflow_dispatch`).
 - CI memiliki job `verify`, `build-release` (verifikasi ephemeral), `build-release-signed` (ter-guarded), dan `deploy-firebase` (artefak signed).
-- Secret signing dinyatakan sudah diset pemilik (9 Des 2026); `SUPABASE_*` dan `FIREBASE_*` belum (lihat §28.1.1).
+- Secret signing dinyatakan sudah diset pemilik (9 Des 2026); `SUPABASE_*` dan `FIREBASE_*` belum (lihat §28.1.1). Signed release tetap belum bisa sukses sampai `SUPABASE_*` diset dan workflow_dispatch dijalankan.
 - Smoke emulator 7 Des 2026: debug APK demo terpasang di `emulator-5554` (Pixel_7), consent tampil, 4 tab navigasi OK, `FATAL=0`, `E/flutter=0` (bukti: `docs/evidence/smoke_2026-12-07_emulator.md`). Ini bukan bukti perangkat fisik/produksi.
 - Seluruh env signing, Firebase, Play, dan Supabase masih berstatus `False` di lingkungan lokal; tidak ada perangkat fisik `adb` terhubung.
 - Dataset baru 3 destinasi; placeholder akademik belum terisi.
