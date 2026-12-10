@@ -13,10 +13,10 @@ Dokumen ini menjawab dua hal:
 
 | ID | Gate | Kekurangan | Dampak | Status |
 |---|---|---|---|---|
-| G-01 | PR-6 | Remote GitHub sudah tersedia (`Fikri098/simeulue-jejak`); `main`/`master` sinkron, tetapi run CI GitHub belum diverifikasi | Kolaborasi/jejak publik ada; status CI host belum terbukti hijau | Parsial |
-| G-02 | PR-5 | Keystore produksi dan secret signing belum tersedia; artefak yang ada baru verifikasi dengan kunci sementara | Tidak ada build produksi yang sah | Terbuka |
-| G-03 | PR-5 | Konfigurasi runtime nyata (Supabase URL + anon key) belum tersedia; build memakai dummy | Aplikasi tidak terhubung ke backend nyata | Terbuka |
-| G-04 | PR-6 | Firebase secrets dan uji distribusi internal belum dijalankan | Deploy internal belum terbukti | Terbuka |
+| G-01 | PR-6 | Remote GitHub tersedia (`Fikri098/simeulue-jejak`), tetapi CI host **merah** pada step `flutter test` (2 run, 7 Des 2026) | Jejak publik ada; gate CI belum hijau sehingga job signed tidak bisa dijalankan | Parsial |
+| G-02 | PR-5 | Secret signing dinyatakan sudah diset pemilik di GitHub (9 Des 2026); job `build-release-signed` belum dijalankan dan belum ada artefak signed untuk diverifikasi | Tanda tangan belum terbukti; artefak produksi belum ada | Parsial |
+| G-03 | PR-5 | Konfigurasi runtime nyata (Supabase URL + anon key) **belum** diset (konfirmasi pemilik, 9 Des 2026); build masih memakai dummy | Aplikasi belum terhubung ke backend nyata; `build-release-signed` akan gagal di guard secret | Terbuka |
+| G-04 | PR-6 | Firebase secrets `FIREBASE_TOKEN`/`FIREBASE_PROJECT`/`FIREBASE_APP_ID` **belum** diset (konfirmasi pemilik, 9 Des 2026) | Deploy internal belum terbukti | Terbuka |
 | G-05 | PR-2 | Perangkat fisik Android menengah belum tersedia; tidak ada `adb device` | FR belum terverifikasi di perangkat nyata | Terbuka |
 | G-06 | PR-4 | Dataset baru 3 destinasi; target 8–12 destinasi terverifikasi belum tercapai | Render offline dan rekomendasi belum diuji dengan data nyata | Terbuka |
 | G-07 | PR-3 | NFR-02 masih `P`; belum terukur di perangkat fisik dengan data nyata | Klaim kinerja tidak dapat dinyatakan tercapai | Terbuka |
@@ -27,6 +27,19 @@ Dokumen ini menjawab dua hal:
 | G-12 | PR-9 | Izin eksplisit untuk Play Store internal belum diberikan | Tidak ada unggahan ke Konsol Play | Terbuka |
 
 Gate **PR-1** (format/analyze/test) dan **PR-7** (audit secret) sudah terpenuhi. Keduanya tidak termasuk tabel di atas.
+
+### 28.1.1 Status secret (konfirmasi pemilik, 9 Des 2026)
+
+Hanya status boolean; tidak ada nilai secret yang dicatat di dokumen ini atau di chat.
+
+| Secret | Status | Konsekuensi |
+|---|---|---|
+| `SIMEULUE_KEYSTORE_BASE64`, `SIMEULUE_STORE_PASSWORD`, `SIMEULUE_KEY_PASSWORD`, `SIMEULUE_KEY_ALIAS` | Sudah diset (dinyatakan pemilik) | Job signed bisa decode keystore, tetapi belum pernah dijalankan |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | **Belum** | `build-release-signed` berhenti di pemeriksaan secret; guard `assertReleaseConfig` menolak release tanpa Supabase |
+| `FIREBASE_TOKEN`, `FIREBASE_PROJECT`, `FIREBASE_APP_ID` | **Belum** | `deploy-firebase` tidak dapat dijalankan |
+
+Karena G-03 belum tertutup, satu-satunya artefak yang bisa dibuat dan dijalankan sekarang adalah build **demo** (debug) atau **profile** (AOT, demo). Keduanya bukan artefak produksi.
+
 
 ---
 
@@ -197,9 +210,11 @@ Gate **PR-1** (format/analyze/test) dan **PR-7** (audit secret) sudah terpenuhi.
 
 ## 28.5 Status saat ini dan langkah berikutnya
 
-- Commit terakhir lokal saat dokumen diperbarui: `1736db1 docs: add project gaps and sourcing guide` (lihat `git log` untuk status terbaru).
-- Remote GitHub: `https://github.com/Fikri098/simeulue-jejak.git`; `main` dan `master` sinkron sampai `1736db1`. Run CI GitHub belum diverifikasi.
+- Commit terakhir lokal saat dokumen diperbarui: `ffadd8c docs: record emulator smoke and update gap status` (lihat `git log` untuk status terbaru).
+- Remote GitHub: `https://github.com/Fikri098/simeulue-jejak.git`; `main` dan `master` sinkron sampai `ffadd8c`.
+- **CI GitHub MERAH**: 2 run push ke `main` (7 Des 2026, `47758998832` dan `47760526874`) gagal pada step `flutter test`; job `build-release`/signed/Firebase ikut ter-skip karena `needs: verify`. Run `workflow_dispatch` signed **tidak akan berjalan** sampai `verify` hijau.
 - CI memiliki job `verify`, `build-release` (verifikasi ephemeral), `build-release-signed` (ter-guarded), dan `deploy-firebase` (artefak signed).
+- Secret signing dinyatakan sudah diset pemilik (9 Des 2026); `SUPABASE_*` dan `FIREBASE_*` belum (lihat §28.1.1).
 - Smoke emulator 7 Des 2026: debug APK demo terpasang di `emulator-5554` (Pixel_7), consent tampil, 4 tab navigasi OK, `FATAL=0`, `E/flutter=0` (bukti: `docs/evidence/smoke_2026-12-07_emulator.md`). Ini bukan bukti perangkat fisik/produksi.
 - Seluruh env signing, Firebase, Play, dan Supabase masih berstatus `False` di lingkungan lokal; tidak ada perangkat fisik `adb` terhubung.
 - Dataset baru 3 destinasi; placeholder akademik belum terisi.
