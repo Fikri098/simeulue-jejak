@@ -19,7 +19,7 @@ Dokumen ini menjawab dua hal:
 | G-04 | PR-6 | Firebase secrets `FIREBASE_TOKEN`/`FIREBASE_PROJECT`/`FIREBASE_APP_ID` **belum** diset (konfirmasi pemilik, 9 Des 2026) | Deploy internal belum terbukti | Terbuka |
 | G-05 | PR-2 | Perangkat fisik Android menengah belum tersedia; tidak ada `adb device` | FR belum terverifikasi di perangkat nyata | Terbuka |
 | G-06 | PR-4 | Dataset baru 3 destinasi; target 8â€“12 destinasi terverifikasi belum tercapai | Render offline dan rekomendasi belum diuji dengan data nyata | Terbuka |
-| G-07 | PR-3 | NFR-02 masih `P`; belum terukur di perangkat fisik dengan data nyata | Klaim kinerja tidak dapat dinyatakan tercapai | Terbuka |
+| G-07 | PR-3 | NFR-02 terukur 10x pada **emulator** dengan build profile demo (median 1040 ms, 10/10 < 3 s); belum diukur di perangkat fisik dengan build rilis data nyata | Emulator bukan perangkat menengah; angka belum boleh diklaim sebagai NFR-02 final | Parsial |
 | G-08 | PR-8 | Placeholder akademik belum diisi | Proposal belum final secara administratif | Terbuka |
 | G-09 | PR-8 | Revisi dan persetujuan pembimbing belum ada | Proposal belum disetujui secara akademik | Terbuka |
 | G-10 | PR-9 | Runbook backup/restore staging didokumentasikan (`docs/29-backup-restore-runbook.md`), tetapi **belum diuji** pada staging nyata | Prosedur ada; pemulihan belum terbukti | Parsial (draf) |
@@ -210,19 +210,18 @@ Karena G-03 belum tertutup, satu-satunya artefak yang bisa dibuat dan dijalankan
 
 ## 28.5 Status saat ini dan langkah berikutnya
 
-- Commit terakhir lokal saat dokumen diperbarui: `2644b9e fix: stabilize ci tests and document secret status` (lihat `git log` untuk status terbaru).
-- Remote GitHub: `https://github.com/Fikri098/simeulue-jejak.git`; `main` dan `master` sinkron sampai `2644b9e`.
-- **CI GitHub HIJAU (push, G-01):** run #3 (`48592371371`, `2644b9e`) dan run #4 (`48592433133`, `27a2c15`) sukses pada 10 Des 2026: `Format, analyze, test` sukses, `Build release (verification config)` sukses (artefak verifikasi), `Build produksi bertanda tangan` dan `deploy-firebase` **skipped** karena event `push` (sesuai desain; butuh `workflow_dispatch`).
-- CI memiliki job `verify`, `build-release` (verifikasi ephemeral), `build-release-signed` (ter-guarded), dan `deploy-firebase` (artefak signed).
-- Secret signing dinyatakan sudah diset pemilik (9 Des 2026); `SUPABASE_*` dan `FIREBASE_*` belum (lihat Â§28.1.1). Signed release tetap belum bisa sukses sampai `SUPABASE_*` diset dan workflow_dispatch dijalankan.
-- Smoke emulator 7 Des 2026: debug APK demo terpasang di emulator-5554 (Pixel_7), consent tampil, 4 tab navigasi OK, FATAL=0, E/flutter=0 (bukti: docs/evidence/smoke_2026-12-07_emulator.md). Bukan bukti perangkat fisik/produksi.
-- Build profile (AOT, demo) 11 Des 2026: pp-profile.apk (90.1 MB) berhasil dibangun lokal; artefak demo, bukan produksi.
-- python scripts/validate_dataset.py lulus (3 destinasi, 3 edge, 1 log). csv_to_seed.py menghasilkan supabase/seeds/0002_verified_seed.sql. Masih di bawah target 8–12 (G-06).
-- ndroid/key.properties lokal hanya berisi placeholder env: / metadata non-secret (dicek boolean). Tidak ada file keystore di repo.
-- Tidak ada perangkat fisik db terhubung saat pengecekan 11 Des 2026. Emulator sempat tidak stabil saat pengukuran NFR-02; angka cold start sebelumnya tidak dipakai sebagai bukti PR-3.
-- Env signing/Firebase/Supabase lokal: tidak terisi (False). Secret signing dinyatakan sudah diset di GitHub; Supabase/Firebase belum.
-- Placeholder akademik proposal masih ada: [Nama Mahasiswa], [NIM], [Pembimbing I], [Pembimbing II] (G-08/G-09).
-- Draf PR-9 dibuat: docs/29-backup-restore-runbook.md (G-10, belum diuji), docs/30-observability-decision.md (G-11, belum disetujui). G-12 tetap tanpa izin.
+- Commit terakhir lokal saat dokumen diperbarui: lihat `git log -1` (dokumen ini diperbarui setelah `7a3196a`).
+- Remote GitHub: `https://github.com/Fikri098/simeulue-jejak.git`; `main` dan `master` sinkron.
+- **CI GitHub HIJAU (push, G-01):** run #3 (`48592371371`, `2644b9e`) dan run #4 (`48592433133`, `27a2c15`) sukses 10 Des 2026: `Format, analyze, test` + `Build release (verification config)` sukses; `build-release-signed` dan `deploy-firebase` skipped karena event `push` (butuh `workflow_dispatch`).
+- **Secret:** signing dinyatakan sudah diset pemilik (9 Des 2026); `SUPABASE_*` dan `FIREBASE_*` belum (lihat §28.1.1).
+- **Smoke emulator 7 Des 2026:** debug APK demo, consent tampil, 4 tab OK, `FATAL=0`, `E/flutter=0` (bukti: `docs/evidence/smoke_2026-12-07_emulator.md`).
+- **Build profile (AOT, demo) 11–12 Des 2026:** `app-profile.apk` 94.491.357 byte, SHA-256 `A334527101383A28F6D501DDDB4D4E9C358DB87F72846F5FDB0FCECAFE301163`. Artefak demo, bukan produksi.
+- **NFR-02 emulator 12 Des 2026:** 10x cold start build profile demo di `Pixel_7`/`emulator-5554`: min 953 ms, median 1040 ms, max 1243 ms, **10/10 < 3000 ms**; smoke artefak sama consent → 4 tab, `FATAL=0`, `E/flutter=0`. Bukti: `docs/evidence/nfr02_profile_coldstart_emulator_2026-12-12.md`. Ini bukan bukti perangkat fisik maupun build rilis data nyata.
+- **Dataset:** `python scripts/validate_dataset.py` lulus (3 destinasi, 3 edge, 1 log); `csv_to_seed.py` menghasilkan `supabase/seeds/0002_verified_seed.sql`; `scripts/dataset_progress.py` melaporkan kurang 5 destinasi dari target 8 (G-06).
+- **Signing lokal:** `android/key.properties` hanya berisi placeholder `env:`/metadata non-secret; tidak ada file `*.jks`/`*.keystore` di repo.
+- **Perangkat fisik:** belum ada `adb device` fisik; seluruh bukti runtime masih emulator (G-05).
+- **Akademik:** placeholder `[Nama Mahasiswa]`, `[NIM]`, `[Pembimbing I]`, `[Pembimbing II]` masih ada (G-08/G-09).
+- **PR-9:** draf `docs/29-backup-restore-runbook.md` (G-10, belum diuji) dan `docs/30-observability-decision.md` (G-11, belum disetujui). G-12 belum ada izin eksplisit.
 - Aplikasi tetap **belum production ready**.
 
-Langkah berikutnya: penuhi G-01â€“G-12 sesuai urutan ketergantungan, simpan bukti di lokasi yang tercantum, lalu tutup gate di `docs/27-production-readiness-and-secrets.md` satu per satu. Status production ready hanya dinyatakan jika PR-1â€“PR-9 seluruhnya berbukti.
+Langkah berikutnya: tutup G-03 lalu G-02 (secret Supabase + `workflow_dispatch` signed), G-04 (Firebase), G-05/G-07 (perangkat fisik), G-06 (data 8–12), G-08/G-09 (akademik), G-10–G-12 (staging/keputusan/izin). Status production ready hanya dinyatakan jika PR-1–PR-9 seluruhnya berbukti.

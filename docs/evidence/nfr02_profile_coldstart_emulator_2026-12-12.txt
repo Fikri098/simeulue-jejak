@@ -1,0 +1,21 @@
+﻿# Cold start NFR-02 (TC-17)
+Tanggal      : 2026-12-12 00:00:12 +07:00
+Serial       : emulator-5554
+Perangkat    : sdk_gphone16k_x86_64 (Android 17, API 37)
+Paket        : com.simeuluejejak.simeulue_jejak
+Activity     : com.simeuluejejak.simeulue_jejak/.MainActivity
+Jumlah run   : 10
+
+run  1: 1038 ms
+run  2: 1159 ms
+run  3: 1046 ms
+run  4: 1243 ms
+run  5: 1084 ms
+run  6: 1033 ms
+run  7: 953 ms
+run  8: 1043 ms
+run  9: 962 ms
+run 10: 964 ms
+
+ringkasan: n=10 min=953 median=1040 max=1243 rata-rata=1,052.5 ms
+target NFR-02: < 3000 ms (cold start) - PUTUSKAN BERDASARKAN PERANGKAT FISIK
