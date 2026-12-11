@@ -27,6 +27,20 @@ jobs:
       - run: flutter analyze
       - run: flutter test --reporter compact
 
+  data-check:
+    name: Validate verified dataset
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validasi CSV terverifikasi
+        run: python scripts/validate_dataset.py
+      - name: Laporan progres dataset (informational)
+        continue-on-error: true
+        run: python scripts/dataset_progress.py
+
   build-release:
     name: Build release (verification config)
     needs: verify
